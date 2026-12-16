@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Animacje wejścia tylko z działającym skryptem; gdy script.js nie ruszy w 3 s, treść zostaje widoczna.
+      document.documentElement.classList.add("js");
+      setTimeout(function () {
+        if (!window.revealReady) document.documentElement.classList.remove("js");
+      }, 3000);
+    </script>
+    <title>Nie ma takiej strony — Łukasz Jaszczur, trener personalny online</title>
+    <meta name="description" content="Nie ma takiej strony na jaszatrener.pl." />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0a0f10" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:site_name" content="jaszatrener.pl" />
+    <meta property="og:title" content="Nie ma takiej strony | Łukasz Jaszczur" />
+    <meta property="og:description" content="Nie ma takiej strony na jaszatrener.pl." />
+    <meta property="og:image" content="https://jaszatrener.pl/assets/img/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- Fonty hostowane lokalnie (assets/fonts.css, licencja OFL) — bez połączeń z Google. -->
+    <link rel="preload" href="/assets/fonts/manrope-latin-7.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/fonts.css" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/assets/podstrony-b.css" />
+  </head>
+  <body class="pb-page-404">
+    <a class="skip-link" href="#tresc">Przejdź do treści</a>
+    <div class="site-glow site-glow--one" aria-hidden="true"></div>
+    <div class="site-glow site-glow--two" aria-hidden="true"></div>
+
+    <header class="site-header" id="top">
+      <div class="container site-header__inner">
+        <a class="brand" href="/" data-track="nav:logo" aria-label="Łukasz Jaszczur, jaszatrener.pl — strona główna">
+          <span class="brand__name">Łukasz Jaszczur</span>
+          <span class="brand__domain">jaszatrener.pl</span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Otwórz menu"
+        >
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="Nawigacja główna">
+          <a href="/oferta/" data-track="nav:oferta">Oferta</a>
+          <a href="/metamorfozy/" data-track="nav:metamorfozy">Metamorfozy</a>
+          <a href="/jak-to-dziala/" data-track="nav:jak-to-dziala">Jak to działa</a>
+          <a href="/opinie/" data-track="nav:opinie">Opinie</a>
+          <a href="/o-mnie/" data-track="nav:o-mnie">O mnie</a>
+          <a href="/faq/" data-track="nav:faq">FAQ</a>
+          <a class="site-nav__cta" href="/kontakt/" data-track="nav:kontakt">Kontakt</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="tresc">
+      <section class="page-hero pb-hero pb-404">
+        <div class="container">
+          <span class="section-tag">Błąd 404</span>
+          <h1 class="page-hero__title pb-title">
+            <span class="pb-title__line">Nie ma</span>
+            <span class="pb-title__line pb-title__line--accent">takiej strony</span>
+          </h1>
+          <p class="page-hero__lead">
+            Adres mógł się zmienić albo zawiera literówkę. Wszystko o prowadzeniu
+            online 1:1 – ofertę, metamorfozy i kontakt – znajdziesz na stronie
+            głównej.
+          </p>
+          <div class="button-row">
+            <a class="button button--primary" href="/" data-track="404:start">Strona główna</a>
+            <a class="button button--ghost" href="/kontakt/" data-track="404:kontakt">Kontakt</a>
+          </div>
+          <nav class="pb-chips pb-chips--404" aria-label="Strony serwisu">
+            <a href="/oferta/" data-track="404:oferta">Oferta</a>
+            <a href="/metamorfozy/" data-track="404:metamorfozy">Metamorfozy</a>
+            <a href="/jak-to-dziala/" data-track="404:jak-to-dziala">Jak to działa</a>
+            <a href="/opinie/" data-track="404:opinie">Opinie</a>
+            <a href="/o-mnie/" data-track="404:o-mnie">O mnie</a>
+            <a href="/faq/" data-track="404:faq">FAQ</a>
+          </nav>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__grid">
+        <div>
+          <p class="site-footer__brand">Łukasz Jaszczur / jaszatrener.pl</p>
+          <p class="site-footer__copy">
+            Trener personalny online • prowadzenie 1:1.
+          </p>
+        </div>
+
+        <nav class="site-footer__links site-footer__links--pages" aria-label="Strony serwisu">
+          <a href="/" data-track="footer:start">Start</a>
+          <a href="/oferta/" data-track="footer:oferta">Oferta</a>
+          <a href="/metamorfozy/" data-track="footer:metamorfozy">Metamorfozy</a>
+          <a href="/jak-to-dziala/" data-track="footer:jak-to-dziala">Jak to działa</a>
+          <a href="/opinie/" data-track="footer:opinie">Opinie</a>
+          <a href="/o-mnie/" data-track="footer:o-mnie">O mnie</a>
+          <a href="/faq/" data-track="footer:faq">FAQ</a>
+          <a href="/kontakt/" data-track="footer:kontakt">Kontakt</a>
+        </nav>
+
+        <nav class="site-footer__links" aria-label="Media społecznościowe i dokumenty">
+          <a href="https://www.instagram.com/jasza.trener/" target="_blank" rel="noopener" data-track="footer:instagram">Instagram</a>
+          <a href="https://www.facebook.com/jasza.trener" target="_blank" rel="noopener" data-track="footer:facebook">Facebook</a>
+          <a href="/regulamin.html" data-track="footer:regulamin">Regulamin i formularz odstąpienia</a>
+          <a href="/polityka-prywatnosci.html" data-track="footer:polityka">Polityka prywatności</a>
+          <a href="/kontakt/" data-track="footer:kontakt-dokumenty">Kontakt</a>
+        </nav>
+
+        <p class="site-footer__meta site-footer__company">Łukasz Jaszczur Move Forward • ul. Karola Szamoty 1A, 07-100 Węgrów • NIP 8241825746 • CEIDG • <a href="mailto:jasza.trener@gmail.com" data-track="footer:email">jasza.trener@gmail.com</a></p>
+        <p class="site-footer__meta">
+          © <span id="currentYear"></span> Łukasz Jaszczur. Wszelkie prawa
+          zastrzeżone.
+        </p>
+      </div>
+    </footer>
+
+    <div class="mobile-cta">
+      <a class="button button--primary button--full" href="/kontakt/" data-track="mobile:cta"
+        >Zacznij współpracę</a
+      >
+    </div>
+
+    <script src="/assets/kontakt.js" defer></script>
+    <script src="/script.js"></script>
+  </body>
+</html>

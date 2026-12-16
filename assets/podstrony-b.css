@@ -1,0 +1,626 @@
+/* ==========================================================================
+   jaszatrener.pl — podstrony agenta B (makieta wielostronicowa, wariant nowoczesny):
+   /jak-to-dziala/, /opinie/, /faq/, /kontakt/, polityka, regulamin, 404.
+   Ładowany PO /styles.css; korzysta wyłącznie z jego zmiennych (kolory, fonty, promienie).
+   Prefiks klas: pb-.
+   ========================================================================== */
+
+/* Dwuliniowy nagłówek: druga linia w akcencie niebieskim. */
+.pb-title {
+  display: grid;
+  gap: 0.05em;
+}
+
+.pb-title__line {
+  display: block;
+}
+
+.pb-title__line--accent {
+  color: var(--accent);
+  background: linear-gradient(90deg, var(--accent-warm), var(--accent) 55%, var(--accent-deep));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.pb-title--h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 6vw, 3.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.pb-section-tight {
+  padding-top: 2rem;
+}
+
+/* --------------------------------------------------------------------------
+   Jak to działa: kroki obok makiety telefonu
+   -------------------------------------------------------------------------- */
+
+.pb-flow__grid {
+  display: grid;
+  gap: 2rem;
+}
+
+.pb-flow__intro {
+  display: grid;
+  gap: 1rem;
+  max-width: 40rem;
+}
+
+.pb-flow__intro p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.pb-steps {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+
+.pb-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1.25rem 0 1.35rem;
+  border-top: 1px solid var(--line-strong);
+}
+
+/* Pasek akcentu nad numerem — jak oś postępu. */
+.pb-step::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 3rem;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-warm));
+}
+
+.pb-step:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.pb-step__index {
+  min-width: 3rem;
+  color: var(--accent-warm);
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+}
+
+.pb-step h3 {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.pb-step p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.pb-step .pb-step__note {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+}
+
+/* Makieta telefonu (HTML/CSS, bez zdjęć). */
+.pb-phone {
+  justify-self: center;
+  width: min(100%, 22rem);
+  margin: 0;
+}
+
+.pb-phone__frame {
+  overflow: hidden;
+  padding: 0.55rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 2.4rem;
+  background: linear-gradient(170deg, #1a2426, #070b0c);
+  box-shadow:
+    var(--shadow-lg),
+    0 0 0 1px rgba(43, 149, 255, 0.12),
+    0 0 80px rgba(43, 149, 255, 0.12);
+}
+
+.pb-phone__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 1.1rem 1rem 0.8rem;
+  border-radius: 1.9rem 1.9rem 0 0;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid var(--line);
+}
+
+.pb-phone__avatar {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 50%;
+  background: linear-gradient(150deg, var(--accent), var(--accent-deep));
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.pb-phone__avatar--doc {
+  background:
+    linear-gradient(var(--text), var(--text)) 50% 38% / 45% 2px no-repeat,
+    linear-gradient(var(--text), var(--text)) 50% 52% / 45% 2px no-repeat,
+    linear-gradient(var(--text), var(--text)) 42% 66% / 28% 2px no-repeat,
+    linear-gradient(150deg, var(--accent), var(--accent-deep));
+}
+
+.pb-phone__who {
+  display: grid;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.pb-phone__who strong {
+  font-size: 0.95rem;
+}
+
+.pb-phone__who small {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.pb-phone__screen {
+  display: grid;
+  gap: 0.7rem;
+  min-height: 26rem;
+  align-content: start;
+  padding: 1rem 0.8rem 1.4rem;
+  border-radius: 0 0 1.9rem 1.9rem;
+  background:
+    radial-gradient(18rem 12rem at 100% 0%, rgba(43, 149, 255, 0.08), transparent 70%),
+    #0b1213;
+}
+
+.pb-phone__caption {
+  margin-top: 0.9rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.pb-bubble {
+  max-width: 88%;
+  margin: 0;
+  padding: 0.65rem 0.85rem;
+  border-radius: 1rem;
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.pb-bubble--me {
+  justify-self: end;
+  border-bottom-right-radius: 0.3rem;
+  background: linear-gradient(150deg, var(--accent-button), var(--accent-deep));
+  color: #fff;
+}
+
+.pb-bubble--coach {
+  justify-self: start;
+  display: grid;
+  gap: 0.45rem;
+  border: 1px solid var(--line);
+  border-bottom-left-radius: 0.3rem;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.pb-bubble__title {
+  font-size: 0.82rem;
+}
+
+.pb-card {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.pb-card--accent {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+
+.pb-card__label,
+.pb-photos__label {
+  color: var(--accent-warm);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.pb-card__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pb-card__list li {
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 0.78rem;
+}
+
+.pb-card__list--check li::before {
+  content: "✓ ";
+  color: var(--accent-warm);
+  font-weight: 800;
+}
+
+/* Raport z tygodnia: etykiety prawdziwe, wartości jako szare paski (bez zmyślonych liczb). */
+.pb-report {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.pb-report > div {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.85rem;
+}
+
+.pb-report > div + div {
+  border-top: 1px solid var(--line);
+}
+
+.pb-report dt {
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.pb-report dd {
+  margin: 0;
+}
+
+.pb-skeleton {
+  display: block;
+  width: 45%;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.06));
+}
+
+.pb-skeleton--long {
+  width: 85%;
+}
+
+.pb-photos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.pb-photos__label {
+  grid-column: 1 / -1;
+}
+
+.pb-photos__slot {
+  aspect-ratio: 3 / 4;
+  border: 1px dashed var(--line-strong);
+  border-radius: 0.7rem;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.12) 0 12%, transparent 13%),
+    radial-gradient(ellipse 30% 38% at 50% 72%, rgba(255, 255, 255, 0.1) 0 98%, transparent 100%),
+    rgba(255, 255, 255, 0.03);
+}
+
+/* --------------------------------------------------------------------------
+   Opinie
+   -------------------------------------------------------------------------- */
+
+.pb-verify {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 48rem;
+  margin-top: 2.5rem;
+  padding: 1.4rem 1.5rem;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius-lg);
+  background: var(--accent-soft);
+}
+
+.pb-verify__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.pb-verify p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* --------------------------------------------------------------------------
+   FAQ: grupy pytań + skróty
+   -------------------------------------------------------------------------- */
+
+.pb-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.pb-chips a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 700;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+
+.pb-chips a:hover {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+
+.pb-faq {
+  display: grid;
+  gap: 3rem;
+}
+
+.pb-faq__group {
+  display: grid;
+  gap: 1.2rem;
+  scroll-margin-top: calc(var(--nav-height) + 1rem);
+}
+
+.pb-faq__title {
+  margin: 0;
+  color: var(--accent-warm);
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   Kontakt
+   -------------------------------------------------------------------------- */
+
+.pb-contact {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.pb-contact__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 5vw, 2.6rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.pb-message {
+  display: grid;
+  gap: 0.3rem;
+  max-width: 30rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--accent-line);
+  border-radius: 1rem 1rem 0.3rem 1rem;
+  background: var(--accent-soft);
+}
+
+.pb-message__label {
+  color: var(--accent-warm);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.pb-message p {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.pb-contact__hours {
+  border-style: dashed;
+}
+
+.pb-mini-steps {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pb-mini-steps li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-soft);
+  font-weight: 700;
+}
+
+.pb-mini-steps span {
+  color: var(--accent-warm);
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+}
+
+.pb-more {
+  margin: 1.5rem 0 0;
+}
+
+/* --------------------------------------------------------------------------
+   Dokumenty i 404
+   -------------------------------------------------------------------------- */
+
+.pb-legal {
+  padding-top: 2rem;
+}
+
+.pb-legal .breadcrumbs {
+  margin-bottom: 1.2rem;
+}
+
+.pb-404 {
+  min-height: 60svh;
+}
+
+.pb-404 .button-row {
+  margin-top: 1.8rem;
+}
+
+.pb-chips--404 {
+  margin-top: 2rem;
+}
+
+/* --------------------------------------------------------------------------
+   Szersze ekrany
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 720px) {
+  .pb-contact__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pb-mini-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 960px) {
+  /* Kroki z lewej, telefon z prawej (w drugim bloku odwrotnie); telefon przyklejony przy przewijaniu. */
+  .pb-flow__grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: 4rem;
+    row-gap: 2.5rem;
+    align-items: start;
+  }
+
+  .pb-flow__intro {
+    grid-column: 1;
+  }
+
+  .pb-steps {
+    grid-column: 1;
+  }
+
+  .pb-phone {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    position: sticky;
+    top: calc(var(--nav-height) + 1.5rem);
+    justify-self: end;
+  }
+
+  .pb-flow--reverse .pb-flow__grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .pb-flow--reverse .pb-flow__intro,
+  .pb-flow--reverse .pb-steps {
+    grid-column: 2;
+  }
+
+  .pb-flow--reverse .pb-phone {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  .pb-contact {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: start;
+  }
+
+  .pb-contact__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pb-faq {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 56rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .pb-contact__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pb-contact__hours {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Panel kontaktu ma jedną kolumnę (w styles.css .cta-panel od 960 px to siatka 12 kolumn z treścią na 6). */
+@media (min-width: 960px) {
+  .pb-contact__main.cta-panel {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 2.75rem 2.5rem;
+  }
+
+  .pb-contact__main .cta-panel__content {
+    grid-column: 1 / -1;
+  }
+}
+
+/* .contact-grid ma w styles.css (≥960 px) grid-column 7 / span 6 — na stronie kontaktu stoi w siatce dwukolumnowej. */
+@media (min-width: 960px) {
+  .pb-contact > .pb-contact__main {
+    grid-column: 1;
+  }
+
+  .pb-contact > .pb-contact__grid {
+    grid-column: 2;
+  }
+}

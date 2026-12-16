@@ -1,0 +1,647 @@
+/* ==========================================================================
+   jaszatrener.pl — strona główna (agent A, poprawki wg uwag Łukasza 12.12.2026).
+   Ładowany PO /styles.css; korzysta wyłącznie z jego zmiennych. Prefiks klas: pa-.
+   Sekcje: hero (3 liczby), „Pełna indywidualizacja” + baner ankiety, treningi w Węgrowie,
+   belka opinii z Facebooka, kanały kontaktu i okno quizu „Od czego zaczniemy Twoją zmianę?”.
+   ========================================================================== */
+
+/* --- Hero: przycisk quizu i pasek trzech liczb ---------------------------- */
+
+.pa-quiz-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 0.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-warm);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: var(--accent-line);
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+.pa-quiz-link:hover {
+  text-decoration-color: currentColor;
+}
+
+.pa-quiz-link[hidden] {
+  display: none;
+}
+
+.hero-proof.pa-hero-proof {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.hero-proof.pa-hero-proof li,
+.hero-proof.pa-hero-proof li:nth-child(odd),
+.hero-proof.pa-hero-proof li:nth-child(-n + 2) {
+  border-width: 0 0 0 1px;
+}
+
+.hero-proof.pa-hero-proof li:first-child {
+  border-left-width: 0;
+}
+
+/* --- Pełna indywidualizacja + baner ankiety ------------------------------- */
+
+.pa-individual {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.pa-individual__heading {
+  margin-bottom: 0;
+}
+
+.pa-impact {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.012) 60%);
+}
+
+.pa-impact p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.pa-impact__lines {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.pa-impact__lines li:last-child {
+  color: var(--accent-warm);
+}
+
+.pa-intake {
+  display: grid;
+  gap: 1.25rem;
+  align-items: center;
+  margin-top: 2rem;
+  padding: 1.75rem 1.5rem;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, rgba(43, 149, 255, 0.18), rgba(43, 149, 255, 0.02) 60%);
+}
+
+.pa-intake h3 {
+  margin: 0.6rem 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 5vw, 2.4rem);
+  font-weight: 600;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.pa-intake p {
+  max-width: 40rem;
+  margin: 0;
+  color: var(--muted);
+}
+
+/* --- Treningi personalne w Węgrowie --------------------------------------- */
+
+.pa-in-person {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+.pa-in-person__content {
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+}
+
+.pa-in-person__content > p {
+  max-width: 38rem;
+  margin: 0;
+  color: var(--muted);
+}
+
+.pa-in-person__content .section-heading {
+  margin-bottom: 0;
+}
+
+.pa-in-person__content .check-list {
+  margin: 0;
+}
+
+.section-heading .pa-in-person__location {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text);
+  font-weight: 700;
+}
+
+.pa-in-person__location svg {
+  flex: none;
+  color: var(--accent-warm);
+}
+
+.pa-in-person__content .pa-in-person__note {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.pa-in-person__photo {
+  max-width: 28rem;
+}
+
+/* --- Oferta: dopisek „jednorazowo” pod ceną ------------------------------- */
+
+.pa-price-note {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+/* --- Metamorfozy na stronie głównej: 4 karty ------------------------------ */
+
+.pa-results .result-card__image {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+/* Karta Maćka: porównanie + zdjęcie Łukasza z Maćkiem z zawodów (uwaga Łukasza 16.12) */
+.pa-result__pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.pa-result__pair .result-card__media {
+  aspect-ratio: 4 / 5;
+}
+
+@media (min-width: 720px) {
+  .pa-results .pa-result--featured {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+/* --- Opinie: belka Facebooka i karty -------------------------------------- */
+
+.pa-review-source {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  margin-bottom: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, rgba(43, 149, 255, 0.16), rgba(43, 149, 255, 0.02) 60%);
+}
+
+.pa-review-source__summary {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.pa-review-source__label {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pa-review-source__summary strong {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 5vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.pa-review-source__summary strong span {
+  color: var(--accent-warm);
+}
+
+.pa-opinion__topic {
+  color: var(--accent-warm);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pa-opinion__by {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.pa-opinion__by strong {
+  color: var(--text);
+}
+
+.pa-opinion__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent-warm);
+  font-weight: 800;
+}
+
+.pa-opinion__link::after {
+  content: " →";
+  margin-left: 0.25rem;
+}
+
+/* --- Kontakt: ankieta pierwsza, potem kanały ------------------------------ */
+
+.pa-contact {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+}
+
+.pa-contact__start {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1.25rem;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius-md);
+  background: linear-gradient(160deg, rgba(43, 149, 255, 0.18), rgba(43, 149, 255, 0.02) 60%);
+}
+
+.pa-contact__title {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+.pa-contact__start p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.pa-contact__start .button-row {
+  gap: 0.75rem;
+  margin-top: 0.35rem;
+}
+
+.pa-contact .pa-contact__grid {
+  grid-column: auto;
+}
+
+.pa-contact .contact-card p {
+  overflow-wrap: anywhere;
+}
+
+.cta-panel .pa-contact__note {
+  max-width: none;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* --- Okno quizu „Od czego zaczniemy Twoją zmianę?” ------------------------ */
+
+body.pa-quiz-open {
+  overflow: hidden;
+}
+
+body.pa-quiz-open .mobile-cta {
+  display: none;
+}
+
+.pa-quiz {
+  width: min(36rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 1.5rem;
+  overflow-y: auto;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(30rem 18rem at 0% 0%, rgba(43, 149, 255, 0.18), transparent 70%),
+    linear-gradient(170deg, rgb(16, 26, 30), rgb(7, 12, 13));
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+}
+
+.pa-quiz::backdrop {
+  background: rgba(3, 6, 7, 0.78);
+  backdrop-filter: blur(4px);
+}
+
+.pa-quiz[open] {
+  display: grid;
+  gap: 1rem;
+}
+
+.pa-quiz__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.pa-quiz__close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.pa-quiz__close:hover {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+
+.pa-quiz [hidden] {
+  display: none !important;
+}
+
+.pa-quiz__eyebrow {
+  margin: 0;
+  color: var(--accent-warm);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pa-quiz h2 {
+  margin: 0.35rem 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 7vw, 2.8rem);
+  font-weight: 600;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.pa-quiz__lead,
+.pa-quiz__result p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.pa-quiz__form {
+  display: grid;
+  gap: 1rem;
+}
+
+.pa-quiz__progress {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.pa-quiz fieldset {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.pa-quiz legend {
+  margin-bottom: 0.5rem;
+  padding: 0;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.pa-quiz legend:focus {
+  outline: none;
+}
+
+.pa-quiz legend:focus-visible {
+  outline: 2px solid var(--accent-warm);
+  outline-offset: 3px;
+}
+
+.pa-quiz label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-height: 44px;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.025);
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease-out), background 0.2s var(--ease-out);
+}
+
+.pa-quiz label:hover {
+  border-color: var(--accent-line);
+}
+
+.pa-quiz label:has(input:checked) {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+
+.pa-quiz input[type="radio"] {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0.15rem 0 0;
+  accent-color: var(--accent);
+}
+
+.pa-quiz input[type="radio"]:focus-visible {
+  outline: 2px solid var(--accent-warm);
+  outline-offset: 3px;
+}
+
+.pa-quiz__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem 1rem;
+}
+
+.pa-quiz__back,
+.pa-quiz__later {
+  min-height: 44px;
+  padding: 0 0.25rem;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pa-quiz__back:hover,
+.pa-quiz__later:hover {
+  color: var(--text);
+}
+
+.pa-quiz__later {
+  justify-self: center;
+  font-size: 0.9rem;
+}
+
+.pa-quiz__result {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.pa-quiz__result h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 5vw, 2.2rem);
+  font-weight: 600;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.pa-quiz__result h3:focus {
+  outline: none;
+}
+
+.pa-quiz__result .pa-quiz__summary {
+  padding: 0.85rem 1rem;
+  border-left: 2px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+  font-size: 0.92rem;
+  white-space: pre-line;
+}
+
+.pa-quiz__form-link {
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent-warm);
+  font-weight: 700;
+}
+
+.pa-quiz__result .pa-quiz__back {
+  justify-self: center;
+}
+
+/* --- Układ szerszych ekranów ---------------------------------------------- */
+
+@media (min-width: 720px) {
+  .pa-intake {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2rem;
+    padding: 2.25rem 2.5rem;
+  }
+
+  .pa-results {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .pa-contact .pa-contact__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .pa-quiz {
+    padding: 2rem;
+  }
+}
+
+@media (min-width: 960px) {
+  .pa-individual {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    align-items: center;
+  }
+
+  .pa-individual__heading {
+    grid-column: 1 / span 6;
+  }
+
+  /* Nagłówek w węższej kolumnie: wszystko jedno pod drugim (jak #faq w styles.css). */
+  .pa-individual .section-heading,
+  .pa-in-person .section-heading {
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: 0;
+  }
+
+  .pa-individual .section-heading > *,
+  .pa-in-person .section-heading > * {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .pa-impact {
+    grid-column: 8 / span 5;
+    padding: 2rem;
+  }
+
+  .pa-in-person {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
+
+  .pa-in-person__content {
+    grid-column: 1 / span 7;
+  }
+
+  .pa-in-person__photo {
+    grid-column: 9 / span 4;
+    max-width: none;
+  }
+
+  .pa-contact {
+    grid-column: 7 / span 6;
+  }
+
+  .pa-contact .pa-contact__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 1200px) {
+  .pa-results {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pa-quiz label {
+    transition: none;
+  }
+}

@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Animacje wejścia tylko z działającym skryptem; gdy script.js nie ruszy w 3 s, treść zostaje widoczna.
+      document.documentElement.classList.add("js");
+      setTimeout(function () {
+        if (!window.revealReady) document.documentElement.classList.remove("js");
+      }, 3000);
+    </script>
+    <title>Oferta i ceny — prowadzenie online 1:1 | Łukasz Jaszczur</title>
+    <meta
+      name="description"
+      content="Prowadzenie online 1:1: 300 zł / miesiąc albo 800 zł / 3 miesiące. Plany jednorazowe od 219 zł i sama dieta za 120 zł jednorazowo. Porównanie pakietów i cennik."
+    />
+    <link rel="canonical" href="https://jaszatrener.pl/oferta/" />
+    <meta name="theme-color" content="#0a0f10" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:site_name" content="jaszatrener.pl" />
+    <meta property="og:url" content="https://jaszatrener.pl/oferta/" />
+    <meta property="og:title" content="Oferta i ceny — prowadzenie online 1:1 | Łukasz Jaszczur" />
+    <meta property="og:description" content="Prowadzenie online 1:1: 300 zł / miesiąc albo 800 zł / 3 miesiące. Plany jednorazowe od 219 zł i sama dieta za 120 zł jednorazowo. Porównanie pakietów i cennik." />
+    <meta property="og:image" content="https://jaszatrener.pl/assets/img/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- Fonty hostowane lokalnie (assets/fonts.css, licencja OFL) — bez połączeń z Google. -->
+    <link rel="preload" href="/assets/fonts/manrope-latin-7.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/fonts.css" />
+    <link rel="stylesheet" href="/styles.css" />
+      <link rel="stylesheet" href="/assets/pop-e.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#tresc">Przejdź do treści</a>
+    <div class="site-glow site-glow--one" aria-hidden="true"></div>
+    <div class="site-glow site-glow--two" aria-hidden="true"></div>
+
+    <header class="site-header" id="top">
+      <div class="container site-header__inner">
+        <a class="brand" href="/" data-track="nav:logo" aria-label="Łukasz Jaszczur, jaszatrener.pl — strona główna">
+          <span class="brand__name">Łukasz Jaszczur</span>
+          <span class="brand__domain">jaszatrener.pl</span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Otwórz menu"
+        >
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="Nawigacja główna">
+          <a href="/oferta/" aria-current="page" data-track="nav:oferta">Oferta</a>
+          <a href="/metamorfozy/" data-track="nav:metamorfozy">Metamorfozy</a>
+          <a href="/jak-to-dziala/" data-track="nav:jak-to-dziala">Jak to działa</a>
+          <a href="/opinie/" data-track="nav:opinie">Opinie</a>
+          <a href="/o-mnie/" data-track="nav:o-mnie">O mnie</a>
+          <a href="/faq/" data-track="nav:faq">FAQ</a>
+          <a class="site-nav__cta" href="/kontakt/" data-track="nav:kontakt">Kontakt</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="tresc">
+      <section class="page-hero">
+        <div class="container">
+          <nav class="breadcrumbs" aria-label="Okruszki">
+            <ol>
+              <li><a href="/" data-track="crumb:start">Start</a></li>
+              <li><span aria-current="page">Oferta</span></li>
+            </ol>
+          </nav>
+          <span class="section-tag">Oferta i ceny</span>
+          <h1 class="page-hero__title">Oferta</h1>
+          <p class="page-hero__lead">
+            Jeśli zależy Ci na realnych efektach i prowadzeniu krok po kroku – wybierz pełną współpracę online. To najlepsza opcja, jeśli chcesz maksymalnie wykorzystać swój potencjał.
+          </p>
+        </div>
+      </section>
+
+      <section class="section section--offer" id="prowadzenie">
+        <div class="container featured-offer">
+          <article class="pricing-card pricing-card--featured" data-reveal>
+            <div class="pricing-card__header">
+              <span class="pricing-card__badge">Rekomendowane</span>
+              <h3>Prowadzenie online 1:1</h3>
+              <p>Najlepszy wybór, jeśli chcesz realnej zmiany sylwetki.</p>
+            </div>
+
+            <ul class="pricing-list">
+              <li>indywidualny plan treningowy</li>
+              <li>plan żywieniowy + makro</li>
+              <li>stały kontakt (WhatsApp)</li>
+              <li>raporty co 7–14 dni</li>
+              <li>analiza postępów</li>
+              <li>bieżące korekty planu i diety</li>
+              <li>pełna indywidualizacja pod Twój styl życia</li>
+            </ul>
+
+            <div class="pricing-card__effect">
+              Masz jasny plan działania, stałe wsparcie i system, który prowadzi Cię do realnych efektów – bez zgadywania i bez stania w miejscu.
+            </div>
+
+            <div class="pricing-card__prices">
+              <div>
+                <span class="pricing-card__price">300 zł</span>
+                <span class="pricing-card__period">/ miesiąc</span>
+              </div>
+              <div class="pricing-card__price-box">
+                <span class="pricing-card__price">800 zł</span>
+                <span class="pricing-card__period"
+                  >/ 3 miesiące (rekomendowana opcja)</span
+                >
+              </div>
+            </div>
+
+            <a class="button button--primary button--full" href="/kontakt/" data-track="oferta:online-1-1"
+              >Zaczynam współpracę</a
+            >
+          </article>
+
+          <div class="featured-offer__aside" data-reveal>
+            <span class="section-tag">Dlaczego pełna współpraca</span>
+            <div>
+              <p>
+                Większość osób, które nie widzą efektów, nie ma problemu z motywacją – tylko z brakiem systemu i prowadzenia.
+              </p>
+              <p>
+                Dlatego jeśli naprawdę zależy Ci na zmianie, najlepszym wyborem
+                jest pełna współpraca.
+              </p>
+            </div>
+            <a class="more-link" href="#porownanie" data-track="oferta:porownanie">Porównaj wszystkie pakiety</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="co-dostajesz">
+        <div class="container">
+          <div class="section-heading" data-reveal>
+            <span class="section-tag">Zakres współpracy</span>
+            <h2>Co dokładnie dostajesz we współpracy</h2>
+            <p>
+              To nie jest tylko plan treningowy. To jest kompletny system
+              działania, który prowadzę razem z Tobą – od pierwszego dnia aż do realnych efektów.
+            </p>
+          </div>
+
+          <div class="feature-grid">
+            <article class="feature-card" data-reveal>
+              <h3>Indywidualny plan treningowy</h3>
+              <p>
+                Dopasowany do Twojego celu, poziomu zaawansowania i możliwości
+                sprzętowych. Wiesz dokładnie co robić na treningu – bez
+                zgadywania i przypadkowych ćwiczeń.
+              </p>
+            </article>
+
+            <article class="feature-card" data-reveal>
+              <h3>Plan żywieniowy i makro</h3>
+              <p>
+                Dieta dopasowana do Twojego stylu życia, pracy i preferencji.
+                Bez ekstremów – tak, żebyś był w stanie ją utrzymać i widzieć efekty.
+              </p>
+            </article>
+
+            <article class="feature-card" data-reveal>
+              <h3>Stały kontakt i wsparcie 1:1</h3>
+              <p>
+                Masz ze mną bezpośredni kontakt – nie zostajesz sam z planem.
+                Na bieżąco odpowiadam, pomagam i koryguję Twoje działania.
+              </p>
+            </article>
+
+            <article class="feature-card" data-reveal>
+              <h3>Regularna analiza postępów</h3>
+              <p>
+                Co 7–14 dni robimy raport i analizujemy efekty. Na tej podstawie wprowadzam zmiany, żebyś cały czas szedł do przodu.
+              </p>
+            </article>
+
+            <article class="feature-card" data-reveal>
+              <h3>Korekty planu i diety</h3>
+              <p>
+                Twój plan nie jest „na sztywno”. Dostosowuję go w trakcie
+                współpracy, w zależności od Twoich wyników i sytuacji.
+              </p>
+            </article>
+
+            <article class="feature-card" data-reveal>
+              <h3>Pełna indywidualizacja</h3>
+              <p>
+                Każda współpraca zaczyna się od ankiety i rozmowy. Nie
+                dostajesz gotowca – wszystko jest tworzone pod Ciebie.
+              </p>
+            </article>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="section section--contrast" id="porownanie">
+        <div class="container">
+          <div class="section-heading" data-reveal>
+            <span class="section-tag">Porównanie</span>
+            <h2>Co zawiera każdy pakiet</h2>
+            <p>
+              Prowadzenie online 1:1 to jedyna opcja ze stałym kontaktem,
+              raportami i korektami. Plany jednorazowe dają kierunek bez
+              stałego prowadzenia.
+            </p>
+          </div>
+
+          <div class="compare-wrap" data-reveal>
+            <table class="compare-table">
+              <caption class="visually-hidden">Porównanie pakietów współpracy</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Co zawiera</th>
+                  <th scope="col" class="is-featured">Prowadzenie online 1:1</th>
+                  <th scope="col">Plan treningowy 12–16 tygodni + makro</th>
+                  <th scope="col">Plan treningowy 12–16 tygodni + plan żywieniowy + makro</th>
+                  <th scope="col">Sama dieta</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Indywidualny plan treningowy</th>
+                  <td class="is-featured"><span class="compare-yes" aria-label="tak">✓</span></td>
+                  <td><span class="compare-yes" aria-label="tak">✓</span></td>
+                  <td><span class="compare-yes" aria-label="tak">✓</span></td>
+                  <td><span class="compare-no" aria-label="nie">–</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Plan żywieniowy</th>
+                  <td class="is-featured"><span class="compare-yes" aria-label="tak">✓</span></td>
+                  <td><span class="compare-no" aria-label="nie">–</span></td>
+                  <td><span class="compare-yes" aria-label="tak">✓</span></td>
+                  <td><span class="compare-yes" aria-label="tak">✓</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Makro</th>
+                  <td class="is-featured"><span class="compare-yes" aria-label="tak">✓</span></td>
+                  <td><span class="compare-yes" aria-label="tak">✓</span></td>
+                  <td><span class="compare-yes" aria-label="tak">✓</span></td>
+                  <td><span class="compare-yes" aria-label="tak">✓</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Stały kontakt (WhatsApp)</th>
+                  <td class="is-featured"><span class="compare-yes" aria-label="tak">✓</span></td>
+                  <td><span class="compare-no" aria-label="nie">–</span></td>
+                  <td><span class="compare-no" aria-label="nie">–</span></td>
+                  <td><span class="compare-no" aria-label="nie">–</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Raporty co 7–14 dni</th>
+                  <td class="is-featured"><span class="compare-yes" aria-label="tak">✓</span></td>
+                  <td><span class="compare-no" aria-label="nie">–</span></td>
+                  <td><span class="compare-no" aria-label="nie">–</span></td>
+                  <td><span class="compare-no" aria-label="nie">–</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Analiza postępów</th>
+                  <td class="is-featured"><span class="compare-yes" aria-label="tak">✓</span></td>
+                  <td><span class="compare-no" aria-label="nie">–</span></td>
+                  <td><span class="compare-no" aria-label="nie">–</span></td>
+                  <td><span class="compare-no" aria-label="nie">–</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Bieżące korekty planu i diety</th>
+                  <td class="is-featured"><span class="compare-yes" aria-label="tak">✓</span></td>
+                  <td><span class="compare-no" aria-label="nie">–</span></td>
+                  <td><span class="compare-no" aria-label="nie">–</span></td>
+                  <td><span class="compare-no" aria-label="nie">–</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Pełna indywidualizacja pod Twój styl życia</th>
+                  <td class="is-featured"><span class="compare-yes" aria-label="tak">✓</span></td>
+                  <td><span class="compare-no" aria-label="nie">–</span></td>
+                  <td><span class="compare-no" aria-label="nie">–</span></td>
+                  <td><span class="compare-no" aria-label="nie">–</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Cena</th>
+                  <td class="is-featured"><span class="compare-price">300 zł</span> / miesiąc<br /><span class="compare-price">800 zł</span> / 3 miesiące</td>
+                  <td><span class="compare-price">219 zł</span><br />jednorazowo</td>
+                  <td><span class="compare-price">249 zł</span><br />jednorazowo</td>
+                  <td><span class="compare-price">120 zł</span><br />jednorazowo</td>
+                </tr>
+                <tr>
+                  <th scope="row"><span class="visually-hidden">Wybór</span></th>
+                  <td class="is-featured"><a class="more-link" href="/kontakt/" data-track="oferta:tabela:online-1-1">Wybieram</a></td>
+                  <td><a class="more-link" href="/kontakt/" data-track="oferta:tabela:plan">Wybieram</a></td>
+                  <td><a class="more-link" href="/kontakt/" data-track="oferta:tabela:plan-dieta">Wybieram</a></td>
+                  <td><a class="more-link" href="/kontakt/" data-track="oferta:tabela:dieta">Wybieram</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="compare-hint">Na telefonie przesuń tabelę w bok, żeby zobaczyć wszystkie pakiety.</p>
+        </div>
+      </section>
+
+      <section class="section" id="cennik">
+        <div class="container">
+          <div class="section-heading" data-reveal>
+            <span class="section-tag">Cennik</span>
+            <h2>Jak możemy współpracować?</h2>
+            <p>Ceny końcowe w złotych.</p>
+          </div>
+
+          <div class="split">
+            <div class="split__main" data-reveal>
+              <div class="compare-wrap price-table-wrap">
+                <table class="compare-table price-table">
+                  <caption class="visually-hidden">Cennik usług</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Usługa</th>
+                      <th scope="col">Zakres</th>
+                      <th scope="col">Cena</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="is-featured">
+                      <th scope="row">Pierwszy miesiąc 1:1</th>
+                      <td>Plany 249 zł + opieka 51 zł</td>
+                      <td><span class="compare-price">300 zł</span></td>
+                    </tr>
+                    <tr class="is-featured">
+                      <th scope="row">Pierwsze 3 miesiące 1:1</th>
+                      <td>Plany 249 zł + opieka 551 zł</td>
+                      <td><span class="compare-price">800 zł</span></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Plan treningowy na 12–16 tygodni</th>
+                      <td>Trening i makro</td>
+                      <td><span class="compare-price">219 zł</span></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Komplet planów jednorazowo</th>
+                      <td>Trening, dieta i makro</td>
+                      <td><span class="compare-price">249 zł</span></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Sama dieta</th>
+                      <td>Dieta i makro</td>
+                      <td><span class="compare-price">120 zł</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="price-table__note">
+                Kolejny okres prowadzenia kosztuje standardowo 300 zł za miesiąc albo 800 zł z góry za 3 miesiące.
+                W prowadzeniu najpierw przygotowuję indywidualny plan treningowy, plan żywieniowy i makro. Potem co
+                7–14 dni omawiamy raport. Na bieżąco odpowiadam na pytania i wprowadzam potrzebne zmiany. Przy planach
+                jednorazowych masz jedną turę poprawek bez stałej opieki.
+              </p>
+            </div>
+
+            <aside class="split__side" id="jak-zaczac" data-reveal aria-labelledby="jak-zaczac-tytul">
+              <span class="section-tag">Twój kolejny krok</span>
+              <h3 class="history-content__title" id="jak-zaczac-tytul">Jak zacząć?</h3>
+              <p>Porozmawiajmy o Twoim celu. Podaj imię, e-mail albo numer do WhatsAppa i opcję, która Cię interesuje. Jeśli wolisz, możesz umówić się na bezpłatną rozmowę. Na tym etapie pomiń informacje o zdrowiu, wyniki badań i zdjęcia. Twoje zgłoszenie jest bezpłatne i do niczego Cię nie zobowiązuje.</p>
+              <div class="button-row">
+                <a class="button button--primary" href="mailto:jasza.trener@gmail.com?subject=Zapytanie%20o%20wsp%C3%B3%C5%82prac%C4%99&amp;body=Cze%C5%9B%C4%87%20%C5%81ukasz%2C%0D%0A%0D%0Achc%C4%99%20zapyta%C4%87%20o%20wsp%C3%B3%C5%82prac%C4%99.%0D%0A%0D%0AImi%C4%99%3A%0D%0APreferowany%20kana%C5%82%20kontaktu%20(e-mail%20albo%20WhatsApp)%3A%0D%0ANumer%20do%20WhatsAppa%20(tylko%20je%C5%9Bli%20wybierasz%20WhatsApp)%3A%0D%0AUs%C5%82uga%2C%20kt%C3%B3ra%20mnie%20interesuje%20(pierwszy%20miesi%C4%85c%201%3A1%20%2F%20pierwsze%203%20miesi%C4%85ce%201%3A1%20%2F%20plan%20treningowy%2012%E2%80%9316%20tygodni%20%2F%20komplet%20plan%C3%B3w%20%2F%20sama%20dieta%20%2F%20jeszcze%20nie%20wiem)%3A%0D%0AProsz%C4%99%20o%20telefon%20i%20bezp%C5%82atn%C4%85%20rozmow%C4%99%20(opcjonalnie%3A%20tak%20%2F%20nie)%3A%0D%0A" data-track="oferta:zapytaj" data-contact-channel="email">Zapytaj o współpracę</a>
+              </div>
+              <p class="pb-privacy-note">Łukasz Jaszczur Move Forward użyje podanych danych, żeby odpowiedzieć na Twoje zapytanie i na Twoją prośbę przygotować ofertę. Szczegóły i Twoje prawa znajdziesz w <a href="/polityka-prywatnosci.html" data-track="oferta:polityka">Polityce prywatności</a>.</p>
+              <div class="button-row">
+                <a class="more-link" href="/kontakt/#kontakt-kanaly" data-track="oferta:kanaly">Instagram lub Messenger</a>
+                <a class="more-link" href="/faq/" data-track="oferta:faq">Wszystkie pytania</a>
+                <a class="more-link" href="/regulamin.html" data-track="oferta:regulamin">Regulamin</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--contrast" id="co-dalej">
+        <div class="container">
+          <div class="section-heading" data-reveal>
+            <span class="section-tag">Co dalej</span>
+            <h2>Co dzieje się po wyborze pakietu</h2>
+            <p>
+              Cały proces jest prosty i uporządkowany. Od początku wiesz, co
+              robimy i jak będziemy działać.
+            </p>
+          </div>
+
+          <ol class="next-steps" data-reveal>
+            <li>
+              <strong>Wypełniasz ankietę</strong>
+              <span>Cel, doświadczenie, styl życia, możliwości i aktualna sytuacja.</span>
+            </li>
+            <li>
+              <strong>Analiza i ustalenie strategii</strong>
+              <span>Na podstawie ankiety i ewentualnej rozmowy określamy podejście do Twojego celu.</span>
+            </li>
+            <li>
+              <strong>Otrzymujesz indywidualny plan</strong>
+              <span>Plan treningowy, dieta i makro dopasowane do Ciebie – bez gotowców i przypadkowych rozwiązań.</span>
+            </li>
+            <li>
+              <strong>Realizacja + stały kontakt</strong>
+              <span>Wdrażasz plan, a ja jestem z Tobą w stałym kontakcie.</span>
+            </li>
+            <li>
+              <strong>Raporty i korekty</strong>
+              <span>Co 7–14 dni analizujemy postępy i wprowadzam zmiany.</span>
+            </li>
+          </ol>
+
+          <div class="section-more" data-reveal>
+            <p>Kroki 04 i 05 dotyczą prowadzenia online 1:1.</p>
+            <a class="more-link" href="/jak-to-dziala/" data-track="oferta:jak-to-dziala">Jak wygląda współpraca krok po kroku</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--cta" id="zacznij">
+        <div class="container cta-panel" data-reveal>
+          <div class="cta-panel__content">
+            <span class="section-tag">Kontakt</span>
+            <h2>Czas przestać zgadywać i zacząć działać</h2>
+            <p>
+              To, gdzie będziesz za kilka miesięcy, zależy od decyzji, którą
+              podejmiesz teraz.
+            </p>
+            <div class="button-row">
+              <a class="button button--primary" href="/kontakt/" data-track="oferta:cta-kontakt">Zacznij współpracę</a>
+              <a class="text-link" href="/metamorfozy/" data-track="oferta:cta-metamorfozy">Zobacz metamorfozy</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__grid">
+        <div>
+          <p class="site-footer__brand">Łukasz Jaszczur / jaszatrener.pl</p>
+          <p class="site-footer__copy">
+            Trener personalny online • prowadzenie 1:1.
+          </p>
+        </div>
+
+        <nav class="site-footer__links site-footer__links--pages" aria-label="Strony serwisu">
+          <a href="/" data-track="footer:start">Start</a>
+          <a href="/oferta/" aria-current="page" data-track="footer:oferta">Oferta</a>
+          <a href="/metamorfozy/" data-track="footer:metamorfozy">Metamorfozy</a>
+          <a href="/jak-to-dziala/" data-track="footer:jak-to-dziala">Jak to działa</a>
+          <a href="/opinie/" data-track="footer:opinie">Opinie</a>
+          <a href="/o-mnie/" data-track="footer:o-mnie">O mnie</a>
+          <a href="/faq/" data-track="footer:faq">FAQ</a>
+          <a href="/kontakt/" data-track="footer:kontakt">Kontakt</a>
+        </nav>
+
+        <nav class="site-footer__links" aria-label="Media społecznościowe i dokumenty">
+          <a href="https://www.instagram.com/jasza.trener/" target="_blank" rel="noopener" data-track="footer:instagram">Instagram</a>
+          <a href="https://www.facebook.com/jasza.trener" target="_blank" rel="noopener" data-track="footer:facebook">Facebook</a>
+          <a href="/regulamin.html" data-track="footer:regulamin">Regulamin i formularz odstąpienia</a>
+          <a href="/polityka-prywatnosci.html" data-track="footer:polityka">Polityka prywatności</a>
+          <a href="/kontakt/" data-track="footer:kontakt-dokumenty">Kontakt</a>
+        </nav>
+
+        <p class="site-footer__meta site-footer__company">Łukasz Jaszczur Move Forward • ul. Karola Szamoty 1A, 07-100 Węgrów • NIP 8241825746 • CEIDG • <a href="mailto:jasza.trener@gmail.com" data-track="footer:email">jasza.trener@gmail.com</a></p>
+        <p class="site-footer__meta">
+          © <span id="currentYear"></span> Łukasz Jaszczur. Wszelkie prawa
+          zastrzeżone.
+        </p>
+      </div>
+    </footer>
+
+    <div class="mobile-cta">
+      <a class="button button--primary button--full" href="/kontakt/" data-track="mobile:cta"
+        >Zacznij współpracę</a
+      >
+    </div>
+
+    <script src="/assets/kontakt.js" defer></script>
+    <script src="/script.js"></script>
+      <script src="/assets/pop-e.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,426 @@
+/* --------------------------------------------------------------------------
+   Poprawki D (O mnie, dokumenty): zdjęcia z zawodów, karty zaufania,
+   kwalifikacje z podglądem dokumentów, okno podglądu.
+   Wyłącznie zmienne i typografia makiety (styles.css).
+   -------------------------------------------------------------------------- */
+
+.pop-d-history-title {
+  margin-top: 0.9rem;
+}
+
+/* Oś lat ma 7 punktów (z 02.2026) – poziomo na komputerze w jednym rzędzie. */
+#os-lat .year-axis {
+  --years: 7;
+}
+
+/* Zdjęcia z zawodów WNBF */
+.pop-d-glimpse {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.pop-d-glimpse__photo {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.pop-d-glimpse__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 12rem;
+  max-height: 26rem;
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+
+.pop-d-glimpse__badge {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--accent-line);
+  border-radius: 999px;
+  background: var(--surface-elevated);
+  color: var(--accent-warm);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Karty: co to oznacza, indywidualizacja, wiarygodność, droga do tytułu */
+.pop-d-trust {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.pop-d-trust .section-tag {
+  margin-bottom: 1.1rem;
+}
+
+.pop-d-trust .fit-card p {
+  margin: 0;
+}
+
+.pop-d-trust__meta {
+  margin-top: 1.25rem !important;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--accent-warm) !important;
+  font-size: 0.9rem;
+}
+
+/* Kwalifikacje */
+.pop-d-heading-text {
+  display: grid;
+  gap: 1rem;
+  max-width: 38rem;
+}
+
+.pop-d-heading-text p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.pop-d-group-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.pop-d-group-heading h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 600;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.pop-d-group-heading > span {
+  color: var(--accent-warm);
+  font-size: 0.9rem;
+}
+
+.pop-d-group-heading--recent {
+  margin-top: 2.5rem;
+}
+
+.pop-d-credentials {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.pop-d-doc,
+.pop-d-course {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.012) 60%);
+}
+
+.pop-d-doc--booklet {
+  grid-column: 1 / -1;
+}
+
+.pop-d-doc__link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.pop-d-doc__frame {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--text);
+}
+
+.pop-d-doc--booklet .pop-d-doc__frame {
+  aspect-ratio: 1.8;
+}
+
+.pop-d-doc__frame img {
+  position: absolute;
+  inset: 0.65rem;
+  width: calc(100% - 1.3rem);
+  height: calc(100% - 1.3rem);
+  object-fit: contain;
+}
+
+.pop-d-doc__caption {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.pop-d-doc__caption strong {
+  font-size: 0.98rem;
+}
+
+.pop-d-doc__caption > span {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.pop-d-doc__caption > .pop-d-doc__zoom,
+.pop-d-course__zoom {
+  color: var(--accent-warm);
+  font-weight: 700;
+}
+
+.pop-d-doc__caption > .pop-d-doc__zoom {
+  margin-top: auto;
+  padding-top: 0.4rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.pop-d-doc__link:hover .pop-d-doc__zoom,
+.pop-d-course__preview:hover .pop-d-course__zoom {
+  color: var(--text);
+}
+
+.pop-d-doc__link:focus-visible,
+.pop-d-course__preview:focus-visible {
+  outline: 3px solid var(--accent-warm);
+  outline-offset: -3px;
+}
+
+.pop-d-courses {
+  display: grid;
+  gap: 1rem;
+}
+
+.pop-d-course {
+  display: grid;
+  grid-template-columns: minmax(6rem, 0.9fr) minmax(0, 1.4fr);
+  align-items: center;
+}
+
+.pop-d-course__preview {
+  display: block;
+  margin: 1rem 0 1rem 1rem;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--text);
+  text-decoration: none;
+}
+
+.pop-d-course__preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3508 / 2481;
+  object-fit: contain;
+}
+
+.pop-d-course__zoom {
+  display: block;
+  padding: 0.55rem 0.4rem;
+  border-top: 1px solid var(--line-strong);
+  background: var(--surface-strong);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.pop-d-course__body {
+  min-width: 0;
+  padding: 1.1rem 1.25rem;
+}
+
+.pop-d-course h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.pop-d-course__body p {
+  margin: 0.55rem 0 0;
+  color: var(--muted);
+}
+
+.pop-d-course__body .pop-d-course__meta {
+  color: var(--accent-warm);
+  font-size: 0.875rem;
+}
+
+/* Okno podglądu dokumentu */
+body.pop-d-viewer-open {
+  overflow: hidden;
+}
+
+.pop-d-viewer {
+  width: min(calc(100% - 2rem), 72rem);
+  max-height: calc(100dvh - 2rem);
+  padding: clamp(0.9rem, 2vw, 1.5rem);
+  overflow: auto;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  color: var(--text);
+  background: var(--bg);
+  box-shadow: var(--shadow-lg);
+}
+
+.pop-d-viewer::backdrop {
+  background: rgba(5, 9, 10, 0.88);
+}
+
+.pop-d-viewer__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.pop-d-viewer__top > div {
+  flex: 1 1 15rem;
+  min-width: 0;
+}
+
+.pop-d-viewer h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-weight: 600;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.pop-d-viewer__top p {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.pop-d-viewer__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100dvh - 17rem);
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  background: var(--text);
+}
+
+.pop-d-viewer__button {
+  min-height: 2.75rem;
+}
+
+.pop-d-viewer__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.pop-d-viewer__controls span {
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pop-d-viewer__original {
+  display: block;
+  width: fit-content;
+  margin: 0.5rem auto 0;
+  padding: 0.5rem 0;
+  color: var(--accent-warm);
+  font-size: 0.9rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.pop-d-viewer__original:focus-visible {
+  outline: 2px solid var(--accent-warm);
+  outline-offset: 3px;
+}
+
+/* Dokumenty prawne: karta z treścią */
+.pop-d-legal-card {
+  margin-top: 1.5rem;
+}
+
+.pop-d-legal-card::before {
+  display: none;
+}
+
+.pop-d-legal-card p {
+  margin: 0 0 1rem;
+}
+
+.pop-d-legal-card .pop-d-legal-card__strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.pop-d-legal-card .button-row {
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 720px) {
+  .pop-d-trust {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pop-d-credentials {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .pop-d-doc--booklet {
+    grid-column: auto;
+  }
+
+  .pop-d-doc--booklet .pop-d-doc__frame {
+    aspect-ratio: 3 / 4;
+  }
+
+  .pop-d-courses {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 960px) {
+  .section-heading > .pop-d-heading-text {
+    grid-column: 8 / span 5;
+    grid-row: 2;
+    align-self: end;
+  }
+
+  .pop-d-glimpse__image {
+    max-height: 30rem;
+  }
+}
+
+@media (max-width: 719px) {
+  .pop-d-course {
+    grid-template-columns: 1fr;
+  }
+
+  .pop-d-course__preview {
+    margin: 1rem 1rem 0;
+  }
+}

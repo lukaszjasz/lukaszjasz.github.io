@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Animacje wejścia tylko z działającym skryptem; gdy script.js nie ruszy w 3 s, treść zostaje widoczna.
+      document.documentElement.classList.add("js");
+      setTimeout(function () {
+        if (!window.revealReady) document.documentElement.classList.remove("js");
+      }, 3000);
+    </script>
+    <title>Kontakt — zacznij współpracę online 1:1 | Łukasz Jaszczur — trener personalny online</title>
+    <meta name="description" content="Zapytaj Łukasza Jaszczura o współpracę e-mailem albo napisz przez Instagram lub Messenger i umów bezpłatną rozmowę o współpracy online 1:1." />
+    <link rel="canonical" href="https://jaszatrener.pl/kontakt/" />
+    <meta name="theme-color" content="#0a0f10" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:site_name" content="jaszatrener.pl" />
+    <meta property="og:url" content="https://jaszatrener.pl/kontakt/" />
+    <meta property="og:title" content="Kontakt — zacznij współpracę online 1:1 | Łukasz Jaszczur" />
+    <meta property="og:description" content="Zapytaj Łukasza Jaszczura o współpracę e-mailem albo napisz przez Instagram lub Messenger i umów bezpłatną rozmowę o współpracy online 1:1." />
+    <meta property="og:image" content="https://jaszatrener.pl/assets/img/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- Fonty hostowane lokalnie (assets/fonts.css, licencja OFL) — bez połączeń z Google. -->
+    <link rel="preload" href="/assets/fonts/manrope-latin-7.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/fonts.css" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/assets/podstrony-b.css" />
+      <link rel="stylesheet" href="/assets/pop-e.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#tresc">Przejdź do treści</a>
+    <div class="site-glow site-glow--one" aria-hidden="true"></div>
+    <div class="site-glow site-glow--two" aria-hidden="true"></div>
+
+    <header class="site-header" id="top">
+      <div class="container site-header__inner">
+        <a class="brand" href="/" data-track="nav:logo" aria-label="Łukasz Jaszczur, jaszatrener.pl — strona główna">
+          <span class="brand__name">Łukasz Jaszczur</span>
+          <span class="brand__domain">jaszatrener.pl</span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Otwórz menu"
+        >
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="Nawigacja główna">
+          <a href="/oferta/" data-track="nav:oferta">Oferta</a>
+          <a href="/metamorfozy/" data-track="nav:metamorfozy">Metamorfozy</a>
+          <a href="/jak-to-dziala/" data-track="nav:jak-to-dziala">Jak to działa</a>
+          <a href="/opinie/" data-track="nav:opinie">Opinie</a>
+          <a href="/o-mnie/" data-track="nav:o-mnie">O mnie</a>
+          <a href="/faq/" data-track="nav:faq">FAQ</a>
+          <a class="site-nav__cta" href="/kontakt/" aria-current="page" data-track="nav:kontakt">Kontakt</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="tresc">
+      <section class="page-hero pb-hero">
+        <div class="container">
+          <nav class="breadcrumbs" aria-label="Okruszki">
+            <ol>
+              <li><a href="/">Start</a></li>
+              <li><span aria-current="page">Kontakt</span></li>
+            </ol>
+          </nav>
+          <span class="section-tag">Kontakt</span>
+          <h1 class="page-hero__title pb-title">
+            <span class="pb-title__line">Czas przestać zgadywać</span>
+            <span class="pb-title__line pb-title__line--accent">i zacząć działać</span>
+          </h1>
+          <p class="page-hero__lead">
+            Jeśli chcesz poprawić swoją sylwetkę, formę i pewność siebie –
+            potrzebujesz systemu, nie kolejnego przypadku. Możesz dalej
+            próbować sam i tracić miesiące na błędy. Albo zacząć działać z
+            planem i prowadzeniem, które realnie daje efekty.
+          </p>
+        </div>
+      </section>
+
+      <!-- id="kontakt": script.js chowa pasek CTA na telefonie, gdy ta sekcja jest na ekranie. -->
+      <section class="section pb-section-tight" id="kontakt" data-track-form="contact" aria-labelledby="kontakt-kanaly-tytul">
+        <div class="container pb-contact">
+          <div class="pb-contact__main cta-panel" data-reveal>
+            <div class="cta-panel__content">
+              <span class="section-tag">Zrób pierwszy krok</span>
+              <h2 id="kontakt-kanaly-tytul" class="pb-contact__title">Jak zacząć?</h2>
+              <p>
+                Porozmawiajmy o Twoim celu. Podaj imię, e-mail albo numer do WhatsAppa i opcję, która Cię interesuje.
+                Jeśli wolisz, możesz umówić się na bezpłatną rozmowę. Na tym etapie pomiń informacje o zdrowiu, wyniki
+                badań i zdjęcia. Twoje zgłoszenie jest bezpłatne i do niczego Cię nie zobowiązuje.
+              </p>
+
+              <div class="button-row">
+                <a
+                  class="button button--primary button--lg"
+                  href="mailto:jasza.trener@gmail.com?subject=Zapytanie%20o%20wsp%C3%B3%C5%82prac%C4%99&amp;body=Cze%C5%9B%C4%87%20%C5%81ukasz%2C%0D%0A%0D%0Achc%C4%99%20zapyta%C4%87%20o%20wsp%C3%B3%C5%82prac%C4%99.%0D%0A%0D%0AImi%C4%99%3A%0D%0APreferowany%20kana%C5%82%20kontaktu%20(e-mail%20albo%20WhatsApp)%3A%0D%0ANumer%20do%20WhatsAppa%20(tylko%20je%C5%9Bli%20wybierasz%20WhatsApp)%3A%0D%0AUs%C5%82uga%2C%20kt%C3%B3ra%20mnie%20interesuje%20(pierwszy%20miesi%C4%85c%201%3A1%20%2F%20pierwsze%203%20miesi%C4%85ce%201%3A1%20%2F%20plan%20treningowy%2012%E2%80%9316%20tygodni%20%2F%20komplet%20plan%C3%B3w%20%2F%20sama%20dieta%20%2F%20jeszcze%20nie%20wiem)%3A%0D%0AProsz%C4%99%20o%20telefon%20i%20bezp%C5%82atn%C4%85%20rozmow%C4%99%20(opcjonalnie%3A%20tak%20%2F%20nie)%3A%0D%0A"
+                  data-track="kontakt:zapytaj"
+                  data-contact-channel="email"
+                  >Zapytaj o współpracę</a
+                >
+                <a
+                  class="button button--ghost"
+                  href="#kontakt-kanaly"
+                  data-track="kontakt:kanaly"
+                  >Instagram lub Messenger</a
+                >
+              </div>
+
+              <p class="cta-panel__note pb-privacy-note">
+                Łukasz Jaszczur Move Forward użyje podanych danych, żeby odpowiedzieć na Twoje zapytanie i na Twoją
+                prośbę przygotować ofertę. Szczegóły i Twoje prawa znajdziesz w
+                <a href="/polityka-prywatnosci.html" data-track="kontakt:polityka">Polityce prywatności</a>.
+              </p>
+
+              <p class="cta-panel__decision">
+                To, gdzie będziesz za kilka miesięcy, zależy od decyzji, którą
+                podejmiesz teraz.
+              </p>
+            </div>
+          </div>
+
+          <div class="contact-grid pb-contact__grid" id="kontakt-kanaly">
+            <article class="contact-card contact-card--main" data-reveal>
+              <span class="contact-card__label">Instagram</span>
+              <p>
+                Tu najłatwiej złapiesz pierwszy kontakt i przejdziesz dalej.
+                Profil: @jasza.trener
+              </p>
+              <a
+                href="https://www.instagram.com/jasza.trener/"
+                target="_blank"
+                rel="noopener"
+                data-track="contact:instagram"
+                data-contact-channel="instagram"
+                >Otwórz profil</a
+              >
+            </article>
+
+            <article class="contact-card" data-reveal>
+              <span class="contact-card__label">Messenger</span>
+              <p>Wygodna opcja, jeśli wolisz pierwszy kontakt przez Facebooka.</p>
+              <a
+                href="https://m.me/jasza.trener"
+                target="_blank"
+                rel="noopener"
+                data-track="contact:messenger"
+                data-contact-channel="messenger"
+                >Przejdź do rozmowy</a
+              >
+            </article>
+
+            <article class="contact-card" data-reveal>
+              <span class="contact-card__label">E-mail</span>
+              <p>
+                Dobra opcja, jeśli chcesz od razu opisać cel i swoją sytuację.
+                Adres: <a href="mailto:jasza.trener@gmail.com">jasza.trener@gmail.com</a>
+              </p>
+              <a
+                href="mailto:jasza.trener@gmail.com?subject=Zapytanie%20o%20wsp%C3%B3%C5%82prac%C4%99&amp;body=Cze%C5%9B%C4%87%20%C5%81ukasz%2C%0D%0A%0D%0Achc%C4%99%20zapyta%C4%87%20o%20wsp%C3%B3%C5%82prac%C4%99.%0D%0A%0D%0AImi%C4%99%3A%0D%0APreferowany%20kana%C5%82%20kontaktu%20(e-mail%20albo%20WhatsApp)%3A%0D%0ANumer%20do%20WhatsAppa%20(tylko%20je%C5%9Bli%20wybierasz%20WhatsApp)%3A%0D%0AUs%C5%82uga%2C%20kt%C3%B3ra%20mnie%20interesuje%20(pierwszy%20miesi%C4%85c%201%3A1%20%2F%20pierwsze%203%20miesi%C4%85ce%201%3A1%20%2F%20plan%20treningowy%2012%E2%80%9316%20tygodni%20%2F%20komplet%20plan%C3%B3w%20%2F%20sama%20dieta%20%2F%20jeszcze%20nie%20wiem)%3A%0D%0AProsz%C4%99%20o%20telefon%20i%20bezp%C5%82atn%C4%85%20rozmow%C4%99%20(opcjonalnie%3A%20tak%20%2F%20nie)%3A%0D%0A"
+                data-track="contact:email"
+                data-contact-channel="email"
+                >Otwórz pocztę</a
+              >
+            </article>
+
+            <article class="contact-card pb-contact__hours" data-reveal>
+              <span class="contact-card__label">WhatsApp</span>
+              <p>
+                Po pierwszym kontakcie przez wiadomość prywatną lub maila możemy
+                przejść na WhatsApp, zadzwonić i umówić konsultację.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--contrast" id="co-dalej" aria-labelledby="co-dalej-tytul">
+        <div class="container">
+          <div class="section-heading" data-reveal>
+            <span class="section-tag">Po pierwszej wiadomości</span>
+            <h2 id="co-dalej-tytul" class="pb-title pb-title--h2">
+              <span class="pb-title__line">Co dzieje się</span>
+              <span class="pb-title__line pb-title__line--accent">po kontakcie</span>
+            </h2>
+            <p>
+              Wystarczy, że się ze mną skontaktujesz. Przejdziemy przez
+              ankietę, ustalimy szczegóły i zaczynamy współpracę dopasowaną
+              do Ciebie.
+            </p>
+          </div>
+
+          <ol class="pb-mini-steps">
+            <li data-reveal><span aria-hidden="true">01</span>Wypełniasz ankietę</li>
+            <li data-reveal><span aria-hidden="true">02</span>Analiza i ustalenie strategii</li>
+            <li data-reveal><span aria-hidden="true">03</span>Otrzymujesz indywidualny plan</li>
+          </ol>
+
+          <p class="pb-more" data-reveal>
+            <a class="text-link" href="/jak-to-dziala/" data-track="kontakt:jak-to-dziala">Zobacz cały proces współpracy</a>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__grid">
+        <div>
+          <p class="site-footer__brand">Łukasz Jaszczur / jaszatrener.pl</p>
+          <p class="site-footer__copy">
+            Trener personalny online • prowadzenie 1:1.
+          </p>
+        </div>
+
+        <nav class="site-footer__links site-footer__links--pages" aria-label="Strony serwisu">
+          <a href="/" data-track="footer:start">Start</a>
+          <a href="/oferta/" data-track="footer:oferta">Oferta</a>
+          <a href="/metamorfozy/" data-track="footer:metamorfozy">Metamorfozy</a>
+          <a href="/jak-to-dziala/" data-track="footer:jak-to-dziala">Jak to działa</a>
+          <a href="/opinie/" data-track="footer:opinie">Opinie</a>
+          <a href="/o-mnie/" data-track="footer:o-mnie">O mnie</a>
+          <a href="/faq/" data-track="footer:faq">FAQ</a>
+          <a href="/kontakt/" data-track="footer:kontakt">Kontakt</a>
+        </nav>
+
+        <nav class="site-footer__links" aria-label="Media społecznościowe i dokumenty">
+          <a href="https://www.instagram.com/jasza.trener/" target="_blank" rel="noopener" data-track="footer:instagram">Instagram</a>
+          <a href="https://www.facebook.com/jasza.trener" target="_blank" rel="noopener" data-track="footer:facebook">Facebook</a>
+          <a href="/regulamin.html" data-track="footer:regulamin">Regulamin i formularz odstąpienia</a>
+          <a href="/polityka-prywatnosci.html" data-track="footer:polityka">Polityka prywatności</a>
+          <a href="/kontakt/" data-track="footer:kontakt-dokumenty">Kontakt</a>
+        </nav>
+
+        <p class="site-footer__meta site-footer__company">Łukasz Jaszczur Move Forward • ul. Karola Szamoty 1A, 07-100 Węgrów • NIP 8241825746 • CEIDG • <a href="mailto:jasza.trener@gmail.com" data-track="footer:email">jasza.trener@gmail.com</a></p>
+        <p class="site-footer__meta">
+          © <span id="currentYear"></span> Łukasz Jaszczur. Wszelkie prawa
+          zastrzeżone.
+        </p>
+      </div>
+    </footer>
+
+    <div class="mobile-cta">
+      <a class="button button--primary button--full" href="/kontakt/" data-track="mobile:cta"
+        >Zacznij współpracę</a
+      >
+    </div>
+
+    <script src="/assets/kontakt.js" defer></script>
+    <script src="/script.js"></script>
+      <script src="/assets/pop-e.js" defer></script>
+  </body>
+</html>

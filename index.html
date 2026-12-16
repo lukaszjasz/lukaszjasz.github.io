@@ -3,42 +3,84 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Animacje wejścia tylko z działającym skryptem; gdy script.js nie ruszy w 3 s, treść zostaje widoczna.
+      document.documentElement.classList.add("js");
+      setTimeout(function () {
+        if (!window.revealReady) document.documentElement.classList.remove("js");
+      }, 3000);
+    </script>
+    <title>Łukasz Jaszczur — trener personalny online | dwukrotny mistrz Polski Men’s Physique</title>
     <meta
       name="description"
-      content="Trener personalny online: indywidualny plan treningowy i żywieniowy, raporty oraz wsparcie 1:1. Redukcja tkanki tłuszczowej i budowa mięśni."
+      content="Trener personalny online Łukasz Jaszczur — dwukrotny mistrz Polski Men’s Physique (natural). Indywidualny plan treningowy i dieta, raporty co 7–14 dni."
     />
     <link rel="canonical" href="https://jaszatrener.pl/" />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://jaszatrener.pl/" />
-    <meta
-      property="og:title"
-      content="Trener personalny online 1:1 | Łukasz Jaszczur"
-    />
-    <meta
-      property="og:description"
-      content="Trener personalny online: indywidualny plan treningowy i żywieniowy, raporty oraz wsparcie 1:1. Redukcja tkanki tłuszczowej i budowa mięśni."
-    />
-    <meta name="twitter:card" content="summary" />
-    <meta
-      name="twitter:title"
-      content="Trener personalny online 1:1 | Łukasz Jaszczur"
-    />
-    <meta
-      name="twitter:description"
-      content="Trener personalny online: indywidualny plan treningowy i żywieniowy, raporty oraz wsparcie 1:1. Redukcja tkanki tłuszczowej i budowa mięśni."
-    />
     <meta name="theme-color" content="#0a0f10" />
-    <title>Trener personalny online 1:1 | Łukasz Jaszczur</title>
-    <link rel="stylesheet" href="./styles.css?v=20261123-credentials-1" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:site_name" content="jaszatrener.pl" />
+    <meta property="og:url" content="https://jaszatrener.pl/" />
+    <meta property="og:title" content="Łukasz Jaszczur — trener personalny online" />
+    <meta property="og:description" content="Dwukrotny mistrz Polski Men’s Physique (natural). Indywidualne prowadzenie online 1:1: plan treningowy, dieta i regularne raporty." />
+    <meta property="og:image" content="https://jaszatrener.pl/assets/img/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- Fonty hostowane lokalnie (assets/fonts.css, licencja OFL) — bez połączeń z Google. -->
+    <link rel="preload" href="/assets/fonts/manrope-latin-7.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/fonts.css" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/assets/pop-a.css" />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/assets/img/hero-main-800.webp"
+      imagesrcset="/assets/img/hero-main-480.webp 480w, /assets/img/hero-main-800.webp 800w, /assets/img/hero-main-1200.webp 1200w"
+      imagesizes="(min-width: 960px) 36rem, 100vw"
+      fetchpriority="high"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://jaszatrener.pl/#lukasz-jaszczur",
+            "name": "Łukasz Jaszczur",
+            "jobTitle": "Trener personalny online",
+            "url": "https://jaszatrener.pl/",
+            "image": "https://jaszatrener.pl/assets/img/og-image.jpg",
+            "award": ["Mistrz Polski Men’s Physique 2023", "Mistrz Polski Men’s Physique 2025"]
+          },
+          {
+            "@type": "Service",
+            "@id": "https://jaszatrener.pl/#prowadzenie-online",
+            "name": "Prowadzenie online 1:1 — trening i dieta",
+            "serviceType": "Trening personalny online",
+            "url": "https://jaszatrener.pl/",
+            "provider": { "@id": "https://jaszatrener.pl/#lukasz-jaszczur" },
+            "areaServed": { "@type": "Country", "name": "Polska" },
+            "description": "Indywidualny plan treningowy i żywieniowy, raporty co 7–14 dni, bieżące korekty i stały kontakt z trenerem."
+          }
+        ]
+      }
+    </script>
+      <link rel="stylesheet" href="/assets/pop-e.css" />
   </head>
   <body>
-    <a class="skip-link" href="#hero">Przejdź do treści</a>
+    <a class="skip-link" href="#tresc">Przejdź do treści</a>
     <div class="site-glow site-glow--one" aria-hidden="true"></div>
     <div class="site-glow site-glow--two" aria-hidden="true"></div>
 
     <header class="site-header" id="top">
       <div class="container site-header__inner">
-        <a class="brand" href="#hero" aria-label="Przejdź do sekcji głównej">
+        <a class="brand" href="/" data-track="nav:logo" aria-label="Łukasz Jaszczur, jaszatrener.pl — strona główna">
           <span class="brand__name">Łukasz Jaszczur</span>
           <span class="brand__domain">jaszatrener.pl</span>
         </a>
@@ -55,707 +97,189 @@
         </button>
 
         <nav class="site-nav" id="site-nav" aria-label="Nawigacja główna">
-          <a href="#jak-to-dziala">Proces</a>
-          <a href="#zaufanie">Zaufanie</a>
-          <a href="#dla-kogo">Dla kogo</a>
-          <a href="#oferta">Oferta</a>
-          <a href="#historia">Historia</a>
-          <a href="#metamorfozy">Efekty</a>
-          <a href="#opinie">Opinie</a>
-          <a href="#faq">FAQ</a>
-          <a class="site-nav__cta" href="#kontakt">Kontakt</a>
+          <a href="/oferta/" data-track="nav:oferta">Oferta</a>
+          <a href="/metamorfozy/" data-track="nav:metamorfozy">Metamorfozy</a>
+          <a href="/jak-to-dziala/" data-track="nav:jak-to-dziala">Jak to działa</a>
+          <a href="/opinie/" data-track="nav:opinie">Opinie</a>
+          <a href="/o-mnie/" data-track="nav:o-mnie">O mnie</a>
+          <a href="/faq/" data-track="nav:faq">FAQ</a>
+          <a class="site-nav__cta" href="/kontakt/" data-track="nav:kontakt">Kontakt</a>
         </nav>
       </div>
     </header>
 
-    <main>
-      <section class="hero section" id="hero">
+    <main id="tresc">
+      <section class="hero" id="hero">
         <div class="container hero__grid">
-          <div class="hero__content" data-reveal>
+          <div class="hero__content">
             <span class="section-tag">Prowadzenie online 1:1</span>
-
-            <h1>
-              Zbuduj sylwetkę, z której będziesz dumny.
-            </h1>
+            <h1>Zbuduj sylwetkę, z której będziesz dumny.</h1>
             <p class="hero__lead">
               Indywidualny trening, dieta i moje wsparcie 1:1, dopasowane do
               Twojego celu i codzienności.
             </p>
 
-            <div class="button-row hero__actions">
-              <a class="button button--primary" href="#kontakt-kanaly" data-contact-open
+            <div class="button-row">
+              <a class="button button--primary button--lg" href="/kontakt/" data-track="hero:cta"
                 >Porozmawiajmy o Twoim celu</a
               >
-              <a class="button button--ghost" href="#oferta">Zobacz ofertę i ceny</a>
+              <a class="text-link" href="/oferta/" data-track="hero:oferta">Zobacz ofertę i ceny</a>
             </div>
 
-            <button class="hero__match-link" type="button" data-coaching-open hidden>
+            <button class="pa-quiz-link" type="button" data-coaching-open hidden data-track="hero:quiz">
               Nie wiesz, od czego zacząć? Odpowiedz na 3 pytania &rarr;
             </button>
 
-            <div class="hero__authority hero__authority--desktop">
-              <p class="hero__authority-name">Łukasz Jaszczur</p>
-              <p>
-                Dwukrotny mistrz Polski Men's Physique • certyfikowany trener
-                personalny • 11 lat doświadczenia
-              </p>
-            </div>
-            <ul class="hero__service-notes" aria-label="Najważniejsze informacje o prowadzeniu">
-              <li>Online od 2022</li>
-              <li>Raporty co 7-14 dni</li>
-              <li>Kulturystyka bez skrótów</li>
+            <p class="hero__authority"><span class="hero__authority-name">Łukasz Jaszczur</span> · Dwukrotny mistrz Polski Men’s Physique • certyfikowany trener personalny • 11 lat doświadczenia</p>
+
+            <ul class="hero-proof pa-hero-proof" aria-label="W skrócie">
+              <li><span class="hero-proof__value">11 lat</span><span class="hero-proof__label">doświadczenia treningowego</span></li>
+              <li><span class="hero-proof__value">2×</span><span class="hero-proof__label">mistrz Polski Men’s Physique</span></li>
+              <li><span class="hero-proof__value">1:1</span><span class="hero-proof__label">indywidualne prowadzenie</span></li>
             </ul>
           </div>
 
           <div class="hero__visual">
-            <div class="hero__photos">
-              <figure class="hero-portrait" data-reveal>
-                <img class="hero-portrait__image" src="./assets/hero-secondary.jpeg" alt="Łukasz Jaszczur - trener personalny prezentuje swoją formę na siłowni" width="4284" height="5712" fetchpriority="high" />
-                <figcaption class="hero-photo__caption">
-                  <strong>Łukasz Jaszczur</strong>
-                  <span>Twój trener personalny</span>
-                </figcaption>
-              </figure>
-              <figure class="hero-shot hero-carousel" data-reveal role="region" aria-roledescription="karuzela" aria-label="Moje prowadzenie w praktyce">
-                <figcaption class="sr-only">Różne cele podopiecznych, indywidualne prowadzenie i realne efekty.</figcaption>
-                <div class="hero-carousel__stage">
-                  <div class="hero-carousel__slide is-active" data-hero-slide role="group" aria-roledescription="slajd" aria-label="1 z 5">
-                    <div class="hero-shot__frame">
-                      <img class="hero-shot__image" src="./assets/trener-z-podopiecznym-zawody.png" alt="Łukasz Jaszczur prezentuje efekty prowadzenia Maćka podczas WNBF Poland 2026" width="1200" height="1600" />
-                    </div>
-                    <div class="hero-photo__caption">
-                      <strong>Moje prowadzenie w praktyce</strong>
-                      <span>Przygotowanie podopiecznego do WNBF Poland 2026</span>
-                    </div>
-                  </div>
-                  <div class="hero-carousel__slide hero-carousel__slide--comparison" data-hero-slide role="group" aria-roledescription="slajd" aria-label="2 z 5" aria-hidden="true">
-                    <div class="hero-shot__frame">
-                      <img class="hero-shot__image" data-hero-src="./assets/transformacja-kamil.png" alt="Przemiana Kamila - porównanie sylwetki przed i po współpracy, bez widocznej twarzy" width="1080" height="1350" />
-                    </div>
-                    <div class="hero-photo__caption">
-                      <strong>Forma dopasowana do życia</strong>
-                      <span>Pracujesz lub studiujesz? Dopasuję plan do Twojego czasu.</span>
-                    </div>
-                  </div>
-                  <div class="hero-carousel__slide hero-carousel__slide--comparison" data-hero-slide role="group" aria-roledescription="slajd" aria-label="3 z 5" aria-hidden="true">
-                    <div class="hero-shot__frame">
-                      <img class="hero-shot__image" data-hero-src="./assets/transformacja-michal.jpeg" alt="Przemiana Michała - efekty pracy nad redukcją i sylwetką" width="1080" height="1350" />
-                    </div>
-                    <div class="hero-photo__caption">
-                      <strong>Schudnij z konkretnym planem</strong>
-                      <span>Pomagam zredukować tkankę tłuszczową i uporządkować nawyki.</span>
-                    </div>
-                  </div>
-                  <div class="hero-carousel__slide hero-carousel__slide--comparison" data-hero-slide role="group" aria-roledescription="slajd" aria-label="4 z 5" aria-hidden="true">
-                    <div class="hero-shot__frame">
-                      <img class="hero-shot__image" data-hero-src="./assets/transformacja-konrad.jpeg" alt="Przemiana Konrada - praca nad bardziej atletyczną sylwetką" width="1080" height="1350" />
-                    </div>
-                    <div class="hero-photo__caption">
-                      <strong>Buduj mięśnie świadomie</strong>
-                      <span>Trening i odżywianie dopasowane do celu, poziomu i możliwości.</span>
-                    </div>
-                  </div>
-                  <div class="hero-carousel__slide hero-carousel__slide--comparison" data-hero-slide role="group" aria-roledescription="slajd" aria-label="5 z 5" aria-hidden="true">
-                    <div class="hero-shot__frame">
-                      <img class="hero-shot__image" data-hero-src="./assets/transformacja-szymon.jpeg" alt="Przemiana Szymona - efekty konsekwentnej pracy z dopasowanym planem" width="1080" height="1350" />
-                    </div>
-                    <div class="hero-photo__caption">
-                      <strong>Nawyki, które zostają z Tobą</strong>
-                      <span>Regularność, jasny kierunek i wsparcie zamiast działania na ślepo.</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="hero-carousel__controls" hidden>
-                  <button class="hero-carousel__pause" type="button" data-hero-pause aria-label="Zatrzymaj automatyczną zmianę zdjęć" aria-pressed="false">Pauza</button>
-                  <div class="hero-carousel__dots" role="group" aria-label="Wybierz zdjęcie podopiecznego">
-                    <button type="button" data-hero-select="0" aria-label="Pokaż zdjęcie 1: przygotowanie do zawodów" aria-pressed="true"></button>
-                    <button type="button" data-hero-select="1" aria-label="Pokaż zdjęcie 2: forma dopasowana do życia" aria-pressed="false"></button>
-                    <button type="button" data-hero-select="2" aria-label="Pokaż zdjęcie 3: redukcja z planem" aria-pressed="false"></button>
-                    <button type="button" data-hero-select="3" aria-label="Pokaż zdjęcie 4: budowanie mięśni" aria-pressed="false"></button>
-                    <button type="button" data-hero-select="4" aria-label="Pokaż zdjęcie 5: zdrowe nawyki" aria-pressed="false"></button>
-                  </div>
-                  <span class="hero-carousel__counter" data-hero-counter aria-live="off">1 / 5</span>
-                </div>
-              </figure>
-            </div>
-
-            <div class="hero-metrics">
-              <article class="metric-card">
-                <span class="metric-card__value">11 lat</span>
-                <p>Doświadczenia treningowego</p>
-              </article>
-              <article class="metric-card">
-                <span class="metric-card__value">2 x mistrz Polski</span>
-                <p>Men's Physique</p>
-              </article>
-              <article class="metric-card">
-                <span class="metric-card__value">1:1</span>
-                <p>Indywidualne prowadzenie</p>
-              </article>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section early-proof" id="pierwsze-efekty">
-        <div class="container early-proof__grid">
-          <div class="section-heading early-proof__heading" data-reveal>
-            <span class="section-tag">Efekty moich podopiecznych</span>
-            <h2>Twój cel. Nasza wspólna praca.</h2>
-            <p>Każdy zaczyna w innym miejscu. Dopasowuję trening i dietę do Ciebie, analizuję postępy i pomagam przejść przez cały proces.</p>
-          </div>
-          <div class="early-proof__comparisons" data-reveal>
-            <figure class="early-proof__photo">
-              <img src="./assets/transformacja-podopieczny-zawody.png" alt="Transformacja Maćka - przygotowanie do zawodów WNBF Poland 2026, marzec - październik" loading="lazy" width="1080" height="1350" />
-              <figcaption>Maciek · WNBF Poland 2026<br />Marzec - październik</figcaption>
-            </figure>
-            <figure class="early-proof__photo">
-              <img src="./assets/transformacja-kamil.png" alt="Metamorfoza Kamila - pełne porównanie sylwetki przed i po współpracy" loading="lazy" width="1080" height="1350" />
-              <figcaption>Metamorfoza Kamila</figcaption>
-            </figure>
-          </div>
-          <div class="early-proof__footer" data-reveal>
-            <blockquote>
-              <p>„Polecam Łukasza w 100%, pełen profesjonalizm jeżeli chodzi o plan treningowy, dietę i kontakt, a potrawy są pyszne i sycące”.</p>
-              <cite>Michał, podopieczny</cite>
-            </blockquote>
-            <div class="button-row">
-              <a class="button button--primary" href="#metamorfozy">Zobacz więcej przemian</a>
-              <a class="button button--ghost" href="#opinie">Poznaj opinie</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="jak-to-dziala">
-        <div class="container">
-          <div class="section-heading" data-reveal>
-            <span class="section-tag">Proces współpracy</span>
-            <h2>Jak wygląda współpraca krok po kroku</h2>
-            <p>
-              Cały proces jest prosty i uporządkowany. Od początku wiesz, co
-              robimy i jak będziemy działać.
-            </p>
-          </div>
-
-          <div class="steps-grid">
-            <article class="step-card" data-reveal>
-              <span class="step-card__index">01</span>
-              <h3>Wypełniasz ankietę</h3>
-              <p>
-                Na start zbieram najważniejsze informacje o Tobie - cel,
-                doświadczenie, styl życia, możliwości i aktualną sytuację.
-              </p>
-            </article>
-
-            <article class="step-card" data-reveal>
-              <span class="step-card__index">02</span>
-              <h3>Analiza i ustalenie strategii</h3>
-              <p>
-                Na podstawie ankiety i ewentualnej rozmowy określamy najlepsze
-                podejście do Twojego celu.
-              </p>
-            </article>
-
-            <article class="step-card" data-reveal>
-              <span class="step-card__index">03</span>
-              <h3>Otrzymujesz indywidualny plan</h3>
-              <p>
-                Dostajesz plan treningowy, dietę i makro dopasowane do Ciebie -
-                bez gotowców i przypadkowych rozwiązań.
-              </p>
-            </article>
-
-            <article class="step-card" data-reveal>
-              <span class="step-card__index">04</span>
-              <h3>Realizacja + stały kontakt</h3>
-              <p>
-                Wdrażasz plan, a ja jestem z Tobą w stałym kontakcie - odpowiadam,
-                pomagam i prowadzę Cię na bieżąco.
-              </p>
-            </article>
-
-            <article class="step-card" data-reveal>
-              <span class="step-card__index">05</span>
-              <h3>Raporty i korekty</h3>
-              <p>
-                Co 7-14 dni analizujemy postępy i wprowadzam zmiany, żebyś cały
-                czas szedł do przodu.
-              </p>
-            </article>
-          </div>
-
-          <div class="process-summary" data-reveal>
-            Dzięki temu masz jasny system działania, kontrolę postępów i
-            pewność, że wszystko idzie w dobrym kierunku.
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="zaufanie">
-        <div class="container">
-          <div class="section-heading" data-reveal>
-            <span class="section-tag">Autorytet i wiarygodność</span>
-            <h2>Dlaczego warto mi zaufać</h2>
-            <p>
-              Nie opieram się na teorii z internetu. Opieram się na latach
-              doświadczenia, własnych wynikach i pracy z podopiecznymi, którym
-              pomogłem realnie zmienić sylwetkę.
-            </p>
-          </div>
-
-          <div class="hero-glimpse" role="group" aria-label="Zdjęcia z zawodów Łukasza Jaszczura">
-            <figure class="hero-glimpse__photo hero-glimpse__photo--wide">
-              <img class="hero-glimpse__image hero-glimpse__image--wide" src="./assets/hero-wnbf-podium.jpeg" alt="Łukasz Jaszczur na podium WNBF z medalem" loading="lazy" width="1600" height="738" />
-              <span class="hero-glimpse__badge">WNBF Poland</span>
-            </figure>
-            <figure class="hero-glimpse__photo hero-glimpse__photo--portrait">
-              <img class="hero-glimpse__image hero-glimpse__image--portrait" src="./assets/hero-wnbf-belgia.jpeg" alt="Łukasz Jaszczur podczas zawodów WNBF Belgium" loading="lazy" width="3024" height="4032" />
-              <span class="hero-glimpse__badge">WNBF Belgium</span>
-            </figure>
-          </div>
-
-          <div class="proof-grid">
-            <article class="info-card" data-reveal>
-              <h3>Dwukrotny mistrz Polski Men's Physique</h3>
-              <p>
-                Startuję w naturalnej kulturystyce i udowodniłem swoją formę na
-                scenie - bez dopingu, bez skrótów.
-              </p>
-            </article>
-
-            <article class="info-card" data-reveal>
-              <h3>11 lat doświadczenia treningowego</h3>
-              <p>
-                Przeszedłem drogę od szczupłego chłopaka do zawodnika i
-                trenera, który rozumie proces od podstaw.
-              </p>
-            </article>
-
-            <article class="info-card" data-reveal>
-              <h3>Trener online od 2022 roku</h3>
-              <p>
-                Na co dzień pracuję z podopiecznymi, prowadząc ich krok po kroku
-                do lepszej sylwetki.
-              </p>
-            </article>
-
-            <article class="info-card" data-reveal>
-              <h3>Kilkadziesiąt udanych przemian</h3>
-              <p>
-                Pomogłem osobom o różnych celach - od redukcji, przez budowę
-                masy, po rekompozycję sylwetki.
-              </p>
-            </article>
-          </div>
-
-          <div class="trust-layout">
-            <div class="trust-intro">
-              <article
-                class="panel-card panel-card--light trust-block trust-block--benefits"
-                data-reveal
-              >
-                <span class="panel-card__tag">Co to oznacza dla Ciebie?</span>
-                <ul class="check-list">
-                  <li>nie działasz po omacku - masz konkretny plan i system działania</li>
-                  <li>unikasz błędów, które kosztują miesiące stagnacji</li>
-                  <li>masz wsparcie osoby, która sama przeszła tę drogę</li>
-                  <li>Twoje działania są na bieżąco analizowane i poprawiane</li>
-                </ul>
-              </article>
-
-              <article class="panel-card trust-block trust-block--custom" data-reveal>
-                <span class="panel-card__tag">Pełna indywidualizacja</span>
-                <p>
-                  Każda współpraca zaczyna się od ankiety i rozmowy. Na tej
-                  podstawie tworzę plan dopasowany do Twojego celu, stylu życia,
-                  możliwości i poziomu zaawansowania.
-                </p>
-                <p class="panel-card__strong">
-                  Nie dostajesz gotowego schematu. Dostajesz rozwiązanie
-                  stworzone pod Ciebie.
-                </p>
-              </article>
-            </div>
-
-            <div class="trust-journey" role="group" aria-label="Początek drogi i aktualna forma Łukasza">
-              <figure
-                class="photo-card trust-photo trust-photo--before"
-                data-reveal
-              >
-                <div class="trust-photo__frame">
-                  <img
-                    class="photo-card__image"
-                    src="./assets/poczatek-drogi.jpeg"
-                    alt="Łukasz Jaszczur na początku swojej drogi treningowej"
-                    loading="lazy"
-                  />
-                </div>
-                <figcaption class="photo-card__caption">
-                  <strong class="trust-photo__label">Mój początek</strong>
-                  <p>
-                    Tak wyglądał mój początek. Właśnie dlatego dobrze rozumiem
-                    drogę od niepewności i szczupłej sylwetki do formy budowanej
-                    świadomie, krok po kroku.
-                  </p>
-                </figcaption>
-              </figure>
-
-              <figure class="photo-card trust-photo trust-photo--after" data-reveal>
-                <div class="trust-photo__frame">
-                  <img
-                    class="photo-card__image"
-                    src="./assets/hero-secondary.jpeg"
-                    alt="Łukasz Jaszczur - aktualna forma na siłowni"
-                    loading="lazy"
-                  />
-                </div>
-                <figcaption class="photo-card__caption">
-                  <strong class="trust-photo__label">Aktualna forma</strong>
-                  <p>
-                    Aktualna forma to efekt lat pracy, konsekwencji i metod,
-                    które dziś przekładam na prowadzenie online.
-                  </p>
-                </figcaption>
-              </figure>
-            </div>
-
-            <div class="trust-conclusion">
-              <article
-                class="panel-card trust-block trust-block--credibility"
-                data-reveal
-              >
-                <span class="panel-card__tag">Wiarygodność</span>
-                <p>
-                  Wybrałem drogę naturalnej kulturystyki i konsekwentnie się jej
-                  trzymam. Dzięki temu masz pewność, że metody, które stosuję,
-                  są realne do wdrożenia i działają bez "skrótów".
-                </p>
-                <p class="panel-card__meta">
-                  Ukończony kurs trenera personalnego i instruktora rekreacji
-                  ruchowej w Akademii Instruktorów Sportu S4
-                </p>
-              </article>
-
-              <figure
-                class="photo-card trust-photo trust-photo--current"
-                data-reveal
-              >
-                <div class="trust-photo__frame">
-                  <img
-                    class="photo-card__image"
-                    src="./assets/lukasz-transformation.jpeg"
-                    alt="Autorska transformacja Łukasza Jaszczura przed zawodami WNBF Men's Physique 2025"
-                    loading="lazy"
-                  />
-                </div>
-                <figcaption class="photo-card__caption">
-                  <strong class="trust-photo__label">Moja droga do tytułu</strong>
-                  <p>
-                    To nie jest historia od zera. To moja autorska przemiana
-                    przed sezonem startowym: około 6 miesięcy redukcji, z ok.
-                    104 kg na końcu masy do 88,7 kg w dniu zawodów. Sam
-                    zaplanowałem ten proces, sam się poprowadziłem i w 2025 roku
-                    po raz drugi zostałem mistrzem Polski WNBF Men's Physique.
-                  </p>
-                </figcaption>
-              </figure>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section section--contrast section--qualifications" id="kwalifikacje">
-        <div class="container">
-          <div class="section-heading" data-reveal>
-            <span class="section-tag">Kwalifikacje i rozwój</span>
-            <h2>Wiedza, którą przekładam na Twój trening</h2>
-            <p>
-              Kulturystyka od początku była moją pasją. W 2017 roku ukończyłem
-              kurs trenera personalnego w Akademii Instruktorów Sportu S4,
-              żeby lepiej rozumieć anatomię, wzorce ruchowe i prawidłową technikę
-              oraz świadomie dobierać ćwiczenia i planować trening.
-            </p>
-            <p>
-              To był punkt wyjścia. Od tamtej pory stale poszerzam wiedzę,
-              korzystając z dostępnych źródeł, materiałów edukacyjnych i kursów
-              online. Łączę ją z własnym treningiem i praktyką pracy z podopiecznymi.
-            </p>
-          </div>
-
-          <div class="qualification-group-heading" data-reveal>
-            <h3>Akademia Instruktorów Sportu S4</h3>
-            <span>Kurs ukończony w 2017 roku</span>
-          </div>
-
-          <div class="credential-grid" aria-label="Dokumenty ukończenia kursu trenera personalnego S4">
-            <article class="credential-card" data-reveal>
-              <a
-                class="credential-card__link"
-                href="./assets/s4-zaswiadczenie-zanonimizowane.jpg"
-                target="_blank"
-                rel="noopener"
-                data-certificate-open
-                data-certificate-title="Zaświadczenie ukończenia kursu trenera personalnego"
-                data-certificate-meta="Akademia Instruktorów Sportu S4, 15 września 2017 r."
-                aria-label="Powiększ zaświadczenie ukończenia kursu S4"
-              >
-                <span class="credential-card__frame">
-                  <img src="./assets/s4-zaswiadczenie-zanonimizowane.webp" alt="Zaświadczenie ukończenia kursu trenera personalnego przez Łukasza Jaszczura w Akademii Instruktorów Sportu S4, z zamaskowaną datą urodzenia" loading="lazy" decoding="async" width="520" height="735" />
-                </span>
-                <span class="credential-card__caption">
-                  <strong>Zaświadczenie</strong>
-                  <span>Trener personalny &middot; PL</span>
-                  <span class="credential-card__zoom">Powiększ dokument</span>
-                </span>
-              </a>
-            </article>
-
-            <article class="credential-card" data-reveal>
-              <a
-                class="credential-card__link"
-                href="./assets/s4-certyfikat-zanonimizowany.jpg"
-                target="_blank"
-                rel="noopener"
-                data-certificate-open
-                data-certificate-title="Certyfikat trenera personalnego w języku angielskim"
-                data-certificate-meta="Akademia Instruktorów Sportu S4, 15 września 2017 r."
-                aria-label="Powiększ angielski certyfikat ukończenia kursu S4"
-              >
-                <span class="credential-card__frame">
-                  <img src="./assets/s4-certyfikat-zanonimizowany.webp" alt="Angielski certyfikat ukończenia kursu trenera personalnego przez Łukasza Jaszczura w S4, z zamaskowaną datą urodzenia" loading="lazy" decoding="async" width="520" height="735" />
-                </span>
-                <span class="credential-card__caption">
-                  <strong>Certyfikat</strong>
-                  <span>Trener personalny &middot; EN</span>
-                  <span class="credential-card__zoom">Powiększ dokument</span>
-                </span>
-              </a>
-            </article>
-
-            <article class="credential-card credential-card--booklet" data-reveal>
-              <a
-                class="credential-card__link"
-                href="./assets/s4-legitymacja-zanonimizowana.jpg"
-                target="_blank"
-                rel="noopener"
-                data-certificate-open
-                data-certificate-title="Legitymacja instruktora rekreacji ruchowej - trener personalny"
-                data-certificate-meta="Akademia Instruktorów Sportu S4, 15 września 2017 r."
-                aria-label="Powiększ legitymację instruktora S4"
-              >
-                <span class="credential-card__frame">
-                  <img src="./assets/s4-legitymacja-zanonimizowana.webp" alt="Legitymacja instruktora rekreacji ruchowej Łukasza Jaszczura, specjalność trener personalny, z zamaskowaną datą urodzenia" loading="lazy" decoding="async" width="520" height="368" />
-                </span>
-                <span class="credential-card__caption">
-                  <strong>Legitymacja instruktora</strong>
-                  <span>Specjalność: trener personalny</span>
-                  <span class="credential-card__zoom">Powiększ dokument</span>
-                </span>
-              </a>
-            </article>
-          </div>
-
-          <div class="qualification-group-heading qualification-group-heading--recent" data-reveal>
-            <h3>Wybrane nowsze szkolenia</h3>
-          </div>
-
-          <div class="qualification-grid">
-            <article class="qualification-card" data-reveal>
-              <a
-                class="qualification-card__preview"
-                href="./assets/certyfikat-programowanie-treningu-silowego.jpg"
-                target="_blank"
-                rel="noopener"
-                data-certificate-open
-                data-certificate-title="Programowanie treningu siłowego"
-                data-certificate-meta="Global Sport Academy, 6 lutego 2026 r."
-                aria-label="Powiększ certyfikat: Programowanie treningu siłowego"
-              >
-                <img src="./assets/certyfikat-programowanie-treningu-silowego.webp" alt="Certyfikat ukończenia przez Łukasza Jaszczura kursu Programowanie treningu siłowego" loading="lazy" width="960" height="679" />
-                <span class="qualification-card__zoom">Powiększ</span>
-              </a>
-              <div class="qualification-card__body">
-                <h3>Programowanie treningu siłowego</h3>
-                <p class="qualification-card__meta">Global Sport Academy, 6 lutego 2026 r.</p>
-                <p>Ukończony kurs dotyczący planowania treningu siłowego.</p>
-              </div>
-            </article>
-
-            <article class="qualification-card" data-reveal>
-              <a
-                class="qualification-card__preview"
-                href="./assets/certyfikat-abc-ksztaltowania-posladkow.jpg"
-                target="_blank"
-                rel="noopener"
-                data-certificate-open
-                data-certificate-title="ABC kształtowania pośladków"
-                data-certificate-meta="Global Sport Academy, 2 lutego 2026 r."
-                aria-label="Powiększ certyfikat: ABC kształtowania pośladków"
-              >
-                <img src="./assets/certyfikat-abc-ksztaltowania-posladkow.webp" alt="Certyfikat ukończenia przez Łukasza Jaszczura kursu ABC kształtowania pośladków" loading="lazy" width="960" height="679" />
-                <span class="qualification-card__zoom">Powiększ</span>
-              </a>
-              <div class="qualification-card__body">
-                <h3>ABC kształtowania pośladków</h3>
-                <p class="qualification-card__meta">Global Sport Academy, 2 lutego 2026 r.</p>
-                <p>Ukończony kurs poszerzający wiedzę z zakresu treningu ukierunkowanego na kształtowanie pośladków.</p>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="dla-kogo">
-        <div class="container">
-          <div class="section-heading" data-reveal>
-            <span class="section-tag">Dopasowanie</span>
-            <h2>Dla kogo jest ta współpraca</h2>
-            <p>
-              Nie musisz przygotowywać się do zawodów. Pracuję również z osobami,
-              które pracują, studiują i chcą zadbać o sylwetkę przy ograniczonej
-              ilości czasu. Zaczynamy od Twojego celu i możliwości.
-            </p>
-          </div>
-
-          <div class="fit-grid fit-grid--good">
-            <article class="fit-card" data-reveal>
-              <h3>Nad czym możemy pracować?</h3>
-              <dl class="goal-list">
-                <div>
-                  <dt>Redukcja tkanki tłuszczowej</dt>
-                  <dd>Praca nad zmniejszeniem ilości tkanki tłuszczowej i lepszym zarysem sylwetki, bez przypadkowego cięcia kalorii.</dd>
-                </div>
-                <div>
-                  <dt>Budowa masy mięśniowej</dt>
-                  <dd>Rozwój mięśni, siły i proporcji dzięki zaplanowanemu treningowi oraz odżywianiu dopasowanemu do celu.</dd>
-                </div>
-                <div>
-                  <dt>Rekompozycja sylwetki</dt>
-                  <dd>Łączenie rozwoju mięśni z redukcją tkanki tłuszczowej, jeśli Twój punkt wyjścia pozwala na takie podejście.</dd>
-                </div>
-                <div>
-                  <dt>Regularność i lepsze nawyki</dt>
-                  <dd>Spójny plan zamiast działania na ślepo. Trening i odżywianie, które uwzględniają pracę, studia i codzienne obowiązki.</dd>
-                </div>
-              </dl>
-              <p class="fit-card__summary">
-                Dopiero zaczynasz, wracasz po przerwie albo trenujesz bez efektów?
-                Ustalimy realny kierunek działania. Tempo i zakres zmian zależą
-                od Twojego punktu wyjścia, regularności i realizacji planu.
-              </p>
-            </article>
-
-            <figure class="goal-photo" data-reveal>
-              <div class="goal-photo__frame">
-                <img class="goal-photo__image" src="./assets/lukasz-trening-sylwetka.webp" alt="Łukasz Jaszczur na siłowni podczas własnego treningu" loading="lazy" width="1500" />
-              </div>
-              <figcaption>
-                <strong>Nie musisz żyć jak zawodnik, żeby pracować nad formą.</strong>
-                <p>Moje doświadczenie ma pomóc Tobie. Dobieramy sposób działania do Twojej codzienności, a nie odwrotnie.</p>
+            <figure class="hero-shot">
+              <img
+                class="hero-shot__image"
+                src="/assets/img/hero-main-800.webp"
+                srcset="/assets/img/hero-main-480.webp 480w, /assets/img/hero-main-800.webp 800w, /assets/img/hero-main-1200.webp 1200w"
+                sizes="(min-width: 960px) 36rem, 100vw"
+                width="800"
+                height="1067"
+                fetchpriority="high"
+                decoding="async"
+                alt="Łukasz Jaszczur – zdjęcie wizerunkowe"
+              />
+              <figcaption class="hero-shot__overlay">
+                <span>Łukasz Jaszczur</span>
+                <span>jaszatrener.pl</span>
               </figcaption>
             </figure>
           </div>
         </div>
+
+        <div class="container hero__more">
+          <div class="hero-highlight" data-reveal>
+            <p class="hero-highlight__title">Twój cel. Nasza wspólna praca.</p>
+            <p>
+              Każdy zaczyna w innym miejscu. Dopasowuję trening i dietę do
+              Ciebie, analizuję postępy i pomagam przejść przez cały proces.
+            </p>
+          </div>
+
+          <ul class="benefits-list" data-reveal aria-label="Najważniejsze informacje o prowadzeniu">
+            <li>Online od 2022</li>
+            <li>Raporty co 7–14 dni</li>
+            <li>Kulturystyka bez skrótów</li>
+          </ul>
+        </div>
       </section>
 
-      <section class="section" id="co-dostajesz">
+      <section class="section" id="na-skroty">
         <div class="container">
           <div class="section-heading" data-reveal>
-            <span class="section-tag">Zakres współpracy</span>
-            <h2>Co dokładnie dostajesz we współpracy</h2>
+            <span class="section-tag">Na skróty</span>
+            <h2>Poznaj współpracę</h2>
             <p>
               To nie jest tylko plan treningowy. To jest kompletny system
-              działania, który prowadzę razem z Tobą - od pierwszego dnia aż do
-              realnych efektów.
+              działania, który prowadzę razem z Tobą.
             </p>
           </div>
 
-          <div class="feature-grid">
-            <article class="feature-card" data-reveal>
-              <h3>Indywidualny plan treningowy</h3>
-              <p>
-                Dopasowany do Twojego celu, poziomu zaawansowania i możliwości
-                sprzętowych. Wiesz dokładnie co robić na treningu - bez
-                zgadywania i przypadkowych ćwiczeń.
-              </p>
+          <div class="teaser-grid">
+            <article class="teaser-card teaser-card--accent" data-reveal>
+              <span class="teaser-card__label">Oferta i ceny</span>
+              <h3>Oferta</h3>
+              <p>Prowadzenie online 1:1 – 300 zł / miesiąc albo 800 zł / 3 miesiące. Są też plany jednorazowe od 219 zł i sama dieta za 120 zł jednorazowo.</p>
+              <a class="more-link" href="/oferta/" data-track="home:zajawka:oferta">Więcej<span class="visually-hidden">: Oferta</span></a>
             </article>
 
-            <article class="feature-card" data-reveal>
-              <h3>Plan żywieniowy i makro</h3>
-              <p>
-                Dieta dopasowana do Twojego stylu życia, pracy i preferencji.
-                Bez ekstremów - tak, żebyś był w stanie ją utrzymać i widzieć
-                efekty.
-              </p>
+            <article class="teaser-card" data-reveal>
+              <span class="teaser-card__label">Efekty</span>
+              <h3>Metamorfozy</h3>
+              <p>Realne efekty moich podopiecznych – osiem przemian, w tym przygotowanie Maćka do WNBF Poland 2026.</p>
+              <a class="more-link" href="/metamorfozy/" data-track="home:zajawka:metamorfozy">Więcej<span class="visually-hidden">: Metamorfozy</span></a>
             </article>
 
-            <article class="feature-card" data-reveal>
-              <h3>Stały kontakt i wsparcie 1:1</h3>
-              <p>
-                Masz ze mną bezpośredni kontakt - nie zostajesz sam z planem.
-                Na bieżąco odpowiadam, pomagam i koryguję Twoje działania.
-              </p>
+            <article class="teaser-card" data-reveal>
+              <span class="teaser-card__label">Proces</span>
+              <h3>Jak to działa</h3>
+              <p>Ankieta, strategia, indywidualny plan, stały kontakt oraz raporty i korekty co 7–14 dni.</p>
+              <a class="more-link" href="/jak-to-dziala/" data-track="home:zajawka:jak-to-dziala">Więcej<span class="visually-hidden">: Jak to działa</span></a>
             </article>
 
-            <article class="feature-card" data-reveal>
-              <h3>Regularna analiza postępów</h3>
-              <p>
-                Co 7-14 dni robimy raport i analizujemy efekty. Na tej
-                podstawie wprowadzam zmiany, żebyś cały czas szedł do przodu.
-              </p>
+            <article class="teaser-card" data-reveal>
+              <span class="teaser-card__label">Opinie</span>
+              <h3>Opinie</h3>
+              <p>100% poleceń z 25 opinii na Facebooku. Efekty to jedno. Ale najważniejsze jest to, jak wygląda współpraca na co dzień.</p>
+              <a class="more-link" href="/opinie/" data-track="home:zajawka:opinie">Więcej<span class="visually-hidden">: Opinie</span></a>
             </article>
 
-            <article class="feature-card" data-reveal>
-              <h3>Korekty planu i diety</h3>
-              <p>
-                Twój plan nie jest "na sztywno". Dostosowuję go w trakcie
-                współpracy, w zależności od Twoich wyników i sytuacji.
-              </p>
+            <article class="teaser-card" data-reveal>
+              <span class="teaser-card__label">O mnie</span>
+              <h3>O mnie</h3>
+              <p>Dwukrotny mistrz Polski Men’s Physique, 11 lat doświadczenia treningowego, trener online od 2022 roku.</p>
+              <a class="more-link" href="/o-mnie/" data-track="home:zajawka:o-mnie">Więcej<span class="visually-hidden">: O mnie</span></a>
             </article>
 
-            <article class="feature-card" data-reveal>
-              <h3>Pełna indywidualizacja</h3>
-              <p>
-                Każda współpraca zaczyna się od ankiety i rozmowy. Nie
-                dostajesz gotowca - wszystko jest tworzone pod Ciebie.
-              </p>
+            <article class="teaser-card" data-reveal>
+              <span class="teaser-card__label">FAQ</span>
+              <h3>Pytania</h3>
+              <p>Jak wygląda współpraca online, jak często są raporty, czy dieta jest restrykcyjna – najczęstsze pytania.</p>
+              <a class="more-link" href="/faq/" data-track="home:zajawka:faq">Więcej<span class="visually-hidden">: Pytania</span></a>
             </article>
-          </div>
-
-          <div class="impact-block" data-reveal>
-            <p>
-              Dzięki temu nie tracisz czasu na błędy, które inni popełniają
-              miesiącami. Masz jasny plan, stałe wsparcie i system, który
-              prowadzi Cię do efektu.
-            </p>
-            <div class="impact-block__lines">
-              <span>Nie działasz sam.</span>
-              <span>Nie zgadujesz.</span>
-              <span>Nie stoisz w miejscu.</span>
-              <span>Masz plan, wsparcie i konkretną drogę do celu.</span>
-            </div>
-          </div>
-
-          <div class="intake-banner" data-reveal aria-labelledby="intake-banner-title">
-            <div>
-              <span class="panel-card__tag">Twój kolejny krok</span>
-              <h3 id="intake-banner-title">Chcesz popracować nad swoją sylwetką?</h3>
-              <p>Wypełnij ankietę i opowiedz mi o swoim celu. Osobiście zapoznam się z Twoimi odpowiedziami, żebyśmy mogli ustalić, jak mogę Ci pomóc.</p>
-            </div>
-            <a class="button button--primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdCUgYAZgoqLRIZIwnlb-H5y677I4j41W-VKaQDTQQ11y066w/viewform" target="_blank" rel="noopener noreferrer">Wypełnij ankietę współpracy</a>
           </div>
         </div>
       </section>
 
-      <section class="section section--contrast" id="treningi-personalne">
-        <div class="container in-person">
-          <div class="in-person__content" data-reveal>
-            <div class="section-heading section-heading--left">
+      <section class="section" id="indywidualizacja" aria-labelledby="indywidualizacja-h">
+        <div class="container">
+          <div class="pa-individual">
+            <div class="section-heading pa-individual__heading" data-reveal>
+              <span class="section-tag">Zakres współpracy</span>
+              <h2 id="indywidualizacja-h">Pełna indywidualizacja</h2>
+              <p>
+                Każda współpraca zaczyna się od ankiety i rozmowy. Nie
+                dostajesz gotowca – wszystko jest tworzone pod Ciebie.
+              </p>
+            </div>
+
+            <div class="pa-impact" data-reveal>
+              <p>
+                Dzięki temu nie tracisz czasu na błędy, które inni popełniają
+                miesiącami. Masz jasny plan, stałe wsparcie i system, który
+                prowadzi Cię do efektu.
+              </p>
+              <ul class="pa-impact__lines">
+                <li>Nie działasz sam.</li>
+                <li>Nie zgadujesz.</li>
+                <li>Nie stoisz w miejscu.</li>
+                <li>Masz plan, wsparcie i konkretną drogę do celu.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="pa-intake" data-reveal aria-labelledby="intake-banner-title">
+            <div>
+              <span class="section-tag">Twój kolejny krok</span>
+              <h3 id="intake-banner-title">Chcesz popracować nad swoją sylwetką?</h3>
+              <p>Porozmawiajmy o Twoim celu. Twoje zgłoszenie jest bezpłatne i do niczego Cię nie zobowiązuje.</p>
+            </div>
+            <a class="button button--primary" href="/kontakt/" data-track="home:zapytaj-baner">Zapytaj o współpracę</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--contrast" id="treningi-personalne" aria-labelledby="treningi-personalne-h">
+        <div class="container pa-in-person">
+          <div class="pa-in-person__content" data-reveal>
+            <div class="section-heading">
               <span class="section-tag">Trening indywidualny na siłowni</span>
-              <h2>Treningi personalne w Węgrowie</h2>
-              <p class="in-person__location">
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" /><circle cx="12" cy="10" r="2.5" /></svg>
+              <h2 id="treningi-personalne-h">Treningi personalne w Węgrowie</h2>
+              <p class="pa-in-person__location">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" /><circle cx="12" cy="10" r="2.5" /></svg>
                 Xtreme Fitness, Węgrów
               </p>
             </div>
@@ -769,12 +293,14 @@
               <li>praca nad techniką i świadomym wykonywaniem ruchu</li>
               <li>wsparcie na treningu, niezależnie od tego, czy zaczynasz, czy masz już doświadczenie</li>
             </ul>
-            <a class="button button--primary" href="#kontakt-kanaly" data-contact-open>Zapytaj o trening w Węgrowie</a>
-            <p class="in-person__note">Napisz, jaki masz cel. W wiadomości ustalimy termin i szczegóły treningów.</p>
+            <div class="button-row">
+              <a class="button button--primary" href="/kontakt/" data-track="home:wegrow">Zapytaj o trening w Węgrowie</a>
+            </div>
+            <p class="pa-in-person__note">Napisz, jaki masz cel. W wiadomości ustalimy termin i szczegóły treningów.</p>
           </div>
-          <figure class="in-person__photo" data-reveal>
-            <img src="./assets/lukasz-trener-personalny-wegrow.webp" alt="Łukasz Jaszczur w koszulce trenera personalnego na siłowni" loading="lazy" width="1500" />
-            <figcaption>Łukasz Jaszczur · Trener personalny</figcaption>
+          <figure class="photo-card pa-in-person__photo" data-reveal>
+            <img class="photo-card__image" src="/assets/lukasz-trener-personalny-wegrow.webp" alt="Łukasz Jaszczur w koszulce trenera personalnego na siłowni" loading="lazy" decoding="async" width="1500" height="2000" />
+            <figcaption class="photo-card__caption">Łukasz Jaszczur · Trener personalny</figcaption>
           </figure>
         </div>
       </section>
@@ -785,13 +311,13 @@
             <span class="section-tag">Oferta i ceny</span>
             <h2>Wybierz formę współpracy dopasowaną do siebie</h2>
             <p>
-              Jeśli zależy Ci na realnych efektach i prowadzeniu krok po kroku -
+              Jeśli zależy Ci na realnych efektach i prowadzeniu krok po kroku –
               wybierz pełną współpracę online. To najlepsza opcja, jeśli chcesz
               maksymalnie wykorzystać swój potencjał.
             </p>
           </div>
 
-          <div class="pricing-layout">
+          <div class="featured-offer">
             <article class="pricing-card pricing-card--featured" data-reveal>
               <div class="pricing-card__header">
                 <span class="pricing-card__badge">Rekomendowane</span>
@@ -803,7 +329,7 @@
                 <li>indywidualny plan treningowy</li>
                 <li>plan żywieniowy + makro</li>
                 <li>stały kontakt (WhatsApp)</li>
-                <li>raporty co 7-14 dni</li>
+                <li>raporty co 7–14 dni</li>
                 <li>analiza postępów</li>
                 <li>bieżące korekty planu i diety</li>
                 <li>pełna indywidualizacja pod Twój styl życia</li>
@@ -811,7 +337,7 @@
 
               <div class="pricing-card__effect">
                 Masz jasny plan działania, stałe wsparcie i system, który
-                prowadzi Cię do realnych efektów - bez zgadywania i bez stania w
+                prowadzi Cię do realnych efektów – bez zgadywania i bez stania w
                 miejscu.
               </div>
 
@@ -828,111 +354,31 @@
                 </div>
               </div>
 
-              <a
-                class="button button--primary button--full"
-                href="#kontakt-kanaly"
-                data-contact-open
-              >
-                Zaczynam współpracę</a
+              <a class="button button--primary button--full" href="/kontakt/" data-track="oferta:online-1-1"
+                >Zaczynam współpracę</a
               >
             </article>
 
-            <div class="pricing-card-group">
-              <article class="pricing-card" data-reveal>
-                <h3>Plan treningowy 12-16 tygodni + makro</h3>
-                <p>
-                  Dla osób, które chcą konkretnego planu, ale bez stałego
-                  prowadzenia.
-                </p>
-                <div class="pricing-card__simple-price">219 zł jednorazowo</div>
-              </article>
-
-              <article class="pricing-card" data-reveal>
-                <h3>Plan treningowy + plan żywieniowy + makro</h3>
-                <p>
-                  Dla osób, które chcą kompleksowego planu, ale bez regularnego
-                  kontaktu.
-                </p>
-                <div class="pricing-card__simple-price">249 zł jednorazowo</div>
-              </article>
-
-              <article class="pricing-card" data-reveal>
-                <h3>Sama dieta</h3>
-                <p>
-                  Dla osób, które potrzebują tylko wsparcia żywieniowego.
-                </p>
-                <div class="pricing-card__simple-price">100 zł</div>
-              </article>
-            </div>
-          </div>
-
-          <div class="offer-psychology" data-reveal>
-            <p>
-              Większość osób, które nie widzą efektów, nie ma problemu z
-              motywacją - tylko z brakiem systemu i prowadzenia.
-            </p>
-            <p>
-              Dlatego jeśli naprawdę zależy Ci na zmianie, najlepszym wyborem
-              jest pełna współpraca.
-            </p>
-          </div>
-        </div>
-      </section>
-      <section class="section" id="historia">
-        <div class="container history-layout">
-          <div class="history-content" data-reveal>
-            <div class="section-heading section-heading--left">
-              <span class="section-tag">Autentyczna historia</span>
-              <h2>Moja historia</h2>
-            </div>
-
-            <p>
-              Zaczynałem jako wysoki, szczupły chłopak z niską pewnością siebie.
-              Do treningów zainspirował mnie starszy brat. Na początku była
-              domowa siłownia, drążek, pompki, sztanga i później treningi w
-              starej piwnicznej siłowni.
-            </p>
-            <p>
-              Z czasem pojawiły się pierwsze efekty, a trening stał się pasją i
-              drogą rozwoju. Zacząłem zdobywać wiedzę, ukończyłem kurs trenera
-              personalnego w Akademii Instruktorów Sportu, zdobyłem
-              uprawnienia instruktora rekreacji ruchowej i wybrałem drogę
-              naturalnej kulturystyki - bez dopingu i bez skrótów.
-            </p>
-            <p>
-              W 2023 zdobyłem pierwszy tytuł mistrza Polski. W 2024 startowałem
-              także w Belgii i w Polsce. W 2025 ponownie zostałem mistrzem
-              Polski. Dziś wykorzystuję tę drogę, żeby pomagać innym zrobić to
-              szybciej, mądrzej i bez błądzenia miesiącami.
-            </p>
-          </div>
-
-          <div class="history-side">
-            <figure class="history-media" data-reveal>
-              <img
-                class="history-media__image"
-                src="./assets/history-stage.jpeg"
-                alt="Łukasz Jaszczur podczas startu na scenie"
-              />
-              <figcaption class="history-media__caption">
-                Starty i realne doświadczenie sceniczne są częścią drogi, którą
-                dziś przekładam na prowadzenie online.
-              </figcaption>
-            </figure>
-
-            <div class="timeline" data-reveal>
-              <article class="timeline__item">
-                <span class="timeline__year">2023</span>
-                <p>Pierwszy tytuł mistrza Polski.</p>
-              </article>
-              <article class="timeline__item">
-                <span class="timeline__year">2024</span>
-                <p>Starty w Belgii i w Polsce.</p>
-              </article>
-              <article class="timeline__item">
-                <span class="timeline__year">2025</span>
-                <p>Ponowny tytuł mistrza Polski.</p>
-              </article>
+            <div class="featured-offer__aside" data-reveal>
+              <p class="pricing-card-group__label">Inne opcje</p>
+              <ul class="price-list">
+                <li>
+                  <span class="price-list__name">Plan treningowy 12–16 tygodni + makro</span>
+                  <span class="price-list__price">219 zł<small class="pa-price-note">jednorazowo</small></span>
+                  <span class="price-list__desc">Dla osób, które chcą konkretnego planu, ale bez stałego prowadzenia.</span>
+                </li>
+                <li>
+                  <span class="price-list__name">Plan treningowy 12–16 tygodni + plan żywieniowy + makro</span>
+                  <span class="price-list__price">249 zł<small class="pa-price-note">jednorazowo</small></span>
+                  <span class="price-list__desc">Dla osób, które chcą kompleksowego planu, ale bez stałego prowadzenia.</span>
+                </li>
+                <li>
+                  <span class="price-list__name">Sama dieta</span>
+                  <span class="price-list__price">120 zł<small class="pa-price-note">jednorazowo</small></span>
+                  <span class="price-list__desc">Dla osób, które potrzebują tylko wsparcia żywieniowego, bez stałego prowadzenia.</span>
+                </li>
+              </ul>
+              <a class="more-link" href="/oferta/#porownanie" data-track="home:oferta:porownanie">Porównaj pakiety</a>
             </div>
           </div>
         </div>
@@ -941,7 +387,7 @@
       <section class="section" id="metamorfozy">
         <div class="container">
           <div class="section-heading" data-reveal>
-            <span class="section-tag">Dowód efektów</span>
+            <span class="section-tag">Metamorfozy</span>
             <h2>Realne efekty moich podopiecznych</h2>
             <p>
               To nie są przypadkowe przemiany. To efekt indywidualnego
@@ -949,43 +395,19 @@
             </p>
           </div>
 
-          <div class="results-grid">
-            <article class="result-card" data-reveal>
-              <div class="result-card__media">
-                <img class="result-card__image" src="./assets/transformacja-podopieczny-zawody.png" alt="Metamorfoza Maćka przed zawodami WNBF Poland 2026 - marzec i październik" loading="lazy" width="1080" height="1350" />
+          <div class="results-grid pa-results">
+            <article class="result-card pa-result--featured" data-reveal>
+              <div class="pa-result__pair">
+                <div class="result-card__media">
+                  <img class="result-card__image" src="/assets/transformacja-podopieczny-zawody.png" alt="Metamorfoza Maćka przed zawodami WNBF Poland 2026 - marzec i październik" loading="lazy" decoding="async" width="1080" height="1350" />
+                </div>
+                <div class="result-card__media">
+                  <img class="result-card__image" src="/assets/trener-z-podopiecznym-zawody.png" alt="Łukasz Jaszczur z Maćkiem podczas zawodów WNBF Poland 2026" loading="lazy" decoding="async" width="1200" height="1600" />
+                </div>
               </div>
               <div class="result-card__body">
-                <h3>Maciek - przygotowanie do WNBF Poland 2026</h3>
+                <h3>Maciek – przygotowanie do WNBF Poland 2026</h3>
                 <p>Od marca do października pracowaliśmy nad formą Maćka na zawody WNBF Poland 2026. To efekt naszego wspólnego przygotowania.</p>
-              </div>
-            </article>
-            <article class="result-card" data-reveal>
-              <div class="result-card__media">
-                <img class="result-card__image" src="./assets/transformacja-kamil.png" alt="Metamorfoza Kamila - porównanie sylwetki przed i po współpracy" loading="lazy" width="1080" height="1350" />
-              </div>
-              <div class="result-card__body">
-                <h3>Metamorfoza Kamila</h3>
-                <p>Porównanie sylwetki Kamila pokazuje zmianę w trakcie naszej współpracy i pracy nad kompozycją sylwetki.</p>
-              </div>
-            </article>
-            <article class="result-card" data-reveal>
-              <div class="result-card__media">
-                <img
-                  class="result-card__image"
-                  src="./assets/transformacja-maciek.jpeg"
-                  alt="Metamorfoza Maćka"
-                />
-              </div>
-              <div class="result-card__body">
-                <h3>Metamorfoza Maćka</h3>
-                <p><strong>Start:</strong> potrzeba poprawy sylwetki i redukcji tkanki tłuszczowej</p>
-                <p><strong>Problem:</strong> brak spójnego planu i pełnej kontroli procesu</p>
-                <p>
-                  <strong>Proces:</strong> indywidualny plan, regularne raporty i bieżące korekty
-                </p>
-                <p>
-                  <strong>Efekt:</strong> wyraźnie lepsza forma, większa definicja i zauważalna zmiana sylwetki
-                </p>
               </div>
             </article>
 
@@ -993,7 +415,45 @@
               <div class="result-card__media">
                 <img
                   class="result-card__image"
-                  src="./assets/transformacja-szymon.jpeg"
+                  src="/assets/img/transformacja-kacper-redukcja-800.webp"
+                  srcset="/assets/img/transformacja-kacper-redukcja-480.webp 480w, /assets/img/transformacja-kacper-redukcja-800.webp 800w, /assets/img/transformacja-kacper-redukcja-1080.webp 1080w"
+                  sizes="(min-width: 1200px) 290px, (min-width: 720px) calc(50vw - 2.5rem), calc(100vw - 2rem)"
+                  width="1080"
+                  height="1350"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Metamorfoza Kacpra - pierwsza redukcja, sylwetka przed i po około 4 miesiącach współpracy"
+                />
+              </div>
+              <div class="result-card__body">
+                <h3>Kacper – pierwsza redukcja</h3>
+                <p><strong>Start:</strong> pierwsza redukcja w życiu - odsłonić brzuch, zarysować klatkę i barki</p>
+                <p><strong>Proces:</strong> około 4 miesiące, 3 treningi siłowe w tygodniu</p>
+                <p><strong>Efekt:</strong> 74 → 65 kg, talia około 15 cm mniej, klatka tylko 2 cm mniej</p>
+              </div>
+            </article>
+
+            <article class="result-card" data-reveal>
+              <div class="result-card__media">
+                <img class="result-card__image" src="/assets/transformacja-kamil.png" alt="Metamorfoza Kamila - porównanie sylwetki przed i po współpracy" loading="lazy" decoding="async" width="1080" height="1350" />
+              </div>
+              <div class="result-card__body">
+                <h3>Metamorfoza Kamila</h3>
+                <p>Porównanie sylwetki Kamila pokazuje zmianę w trakcie naszej współpracy i pracy nad kompozycją sylwetki.</p>
+              </div>
+            </article>
+
+            <article class="result-card" data-reveal>
+              <div class="result-card__media">
+                <img
+                  class="result-card__image"
+                  src="/assets/img/transformacja-szymon-800.webp"
+                  srcset="/assets/img/transformacja-szymon-480.webp 480w, /assets/img/transformacja-szymon-800.webp 800w, /assets/img/transformacja-szymon-1080.webp 1080w"
+                  sizes="(min-width: 1200px) 290px, (min-width: 720px) calc(50vw - 2.5rem), calc(100vw - 2rem)"
+                  width="800"
+                  height="1000"
+                  loading="lazy"
+                  decoding="async"
                   alt="Metamorfoza Szymona"
                 />
               </div>
@@ -1001,127 +461,15 @@
                 <h3>Metamorfoza Szymona</h3>
                 <p><strong>Start:</strong> cel poprawy wyglądu i jakości sylwetki</p>
                 <p><strong>Problem:</strong> brak systemu i jasnego kierunku działania</p>
-                <p>
-                  <strong>Proces:</strong> dopasowany plan treningowy i wdrożenie krok po kroku
-                </p>
-                <p>
-                  <strong>Efekt:</strong> lepsza definicja, mocniejsza sylwetka i większa pewność siebie
-                </p>
-              </div>
-            </article>
-
-            <article class="result-card" data-reveal>
-              <div class="result-card__media">
-                <img
-                  class="result-card__image"
-                  src="./assets/transformacja-kacper.png"
-                  alt="Metamorfoza Kacpra - pełne porównanie sylwetki przed i po współpracy"
-                  loading="lazy"
-                  width="1080"
-                  height="1350"
-                />
-              </div>
-              <div class="result-card__body">
-                <h3>Metamorfoza Kacpra</h3>
-                <p>Efekt wspólnej pracy nad sylwetką. Porównanie przed i po pokazuje zmianę, którą wypracował Kacper.</p>
-              </div>
-            </article>
-
-            <article class="result-card" data-reveal>
-              <div class="result-card__media">
-                <img
-                  class="result-card__image"
-                  src="./assets/transformacja-michal.jpeg"
-                  alt="Metamorfoza Michała"
-                />
-              </div>
-              <div class="result-card__body">
-                <h3>Metamorfoza Michała</h3>
-                <p><strong>Start:</strong> redukcja i poprawa jakości sylwetki</p>
-                <p><strong>Problem:</strong> potrzeba uporządkowanego procesu zamiast działania na oko</p>
-                <p>
-                  <strong>Proces:</strong> plan skrojony pod cel, regularne raporty i bieżąca analiza
-                </p>
-                <p>
-                  <strong>Efekt:</strong> bardziej docięta forma i wyraźna poprawa wizualna
-                </p>
-              </div>
-            </article>
-
-            <article class="result-card" data-reveal>
-              <div class="result-card__media">
-                <img
-                  class="result-card__image"
-                  src="./assets/transformacja-mirek.jpeg"
-                  alt="Metamorfoza Mirka"
-                />
-              </div>
-              <div class="result-card__body">
-                <h3>Metamorfoza Mirka</h3>
-                <p><strong>Start:</strong> chęć poprawy kompozycji sylwetki i formy</p>
-                <p><strong>Problem:</strong> potrzeba planu dopasowanego do realnych możliwości</p>
-                <p>
-                  <strong>Proces:</strong> system działania, regularna analiza i konsekwentna realizacja
-                </p>
-                <p>
-                  <strong>Efekt:</strong> widoczna poprawa jakości sylwetki i mocniejsza definicja mięśni
-                </p>
-              </div>
-            </article>
-
-            <article class="result-card" data-reveal>
-              <div class="result-card__media">
-                <img
-                  class="result-card__image"
-                  src="./assets/transformacja-konrad.jpeg"
-                  alt="Metamorfoza Konrada"
-                />
-              </div>
-              <div class="result-card__body">
-                <h3>Metamorfoza Konrada</h3>
-                <p><strong>Start:</strong> budowa bardziej atletycznej i wyraźnej sylwetki</p>
-                <p><strong>Problem:</strong> brak spójnego prowadzenia i kontroli progresu</p>
-                <p>
-                  <strong>Proces:</strong> indywidualne ustawienie planu, makro i regularne korekty
-                </p>
-                <p>
-                  <strong>Efekt:</strong> bardziej estetyczna forma i zauważalnie lepsza kompozycja sylwetki
-                </p>
-              </div>
-            </article>
-
-            <article class="result-card" data-reveal>
-              <div class="result-card__media">
-                <img
-                  class="result-card__image"
-                  src="./assets/transformacja-pawel.png"
-                  alt="Metamorfoza Pawła"
-                />
-              </div>
-              <div class="result-card__body">
-                <h3>Metamorfoza Pawła</h3>
-                <p><strong>Start:</strong> poprawa formy i redukcja nadmiaru tkanki tłuszczowej</p>
-                <p><strong>Problem:</strong> brak systemu, który da się utrzymać na co dzień</p>
-                <p>
-                  <strong>Proces:</strong> indywidualne prowadzenie, kontrola postępów i regularne korekty
-                </p>
-                <p>
-                  <strong>Efekt:</strong> wyraźnie lepsza sylwetka i większa kontrola nad całym procesem
-                </p>
+                <p><strong>Proces:</strong> dopasowany plan treningowy i wdrożenie krok po kroku</p>
+                <p><strong>Efekt:</strong> lepsza definicja, mocniejsza sylwetka i większa pewność siebie</p>
               </div>
             </article>
           </div>
 
-          <div class="results-summary" data-reveal>
-            <p>
-              Każda z tych osób zaczynała z innym poziomem i innym problemem.
-              Wspólny element? Indywidualne podejście, system działania i
-              konsekwencja.
-            </p>
-            <p>
-              Nie ma jednego planu, który działa dla wszystkich. Dlatego każda
-              współpraca jest dopasowana do konkretnej osoby.
-            </p>
+          <div class="section-more" data-reveal>
+            <p>Każda z tych osób zaczynała z innym poziomem i innym problemem.</p>
+            <a class="more-link" href="/metamorfozy/" data-track="home:metamorfozy:wszystkie">Wszystkie metamorfozy (9)</a>
           </div>
         </div>
       </section>
@@ -1129,464 +477,153 @@
       <section class="section section--contrast" id="opinie">
         <div class="container">
           <div class="section-heading" data-reveal>
-            <span class="section-tag">Z pierwszej ręki</span>
+            <span class="section-tag">Opinie</span>
             <h2>Opinie moich podopiecznych</h2>
             <p>
               Efekty to jedno. Ale najważniejsze jest to, jak wygląda współpraca
               na co dzień. Tak opisują ją osoby, które mi zaufały.
             </p>
+            <p class="opinions-note">Pokazuję wybrane opinie. Przed publikacją porównuję dane autora z historią współpracy i uzyskuję zgodę na publikację.</p>
           </div>
 
-          <div class="review-source" data-reveal>
-            <div class="review-source__summary">
-              <span class="review-source__label">Rekomendacje na Facebooku</span>
+          <div class="pa-review-source" data-reveal>
+            <div class="pa-review-source__summary">
+              <span class="pa-review-source__label">Rekomendacje na Facebooku</span>
               <strong>100% poleceń <span>z 25 opinii</span></strong>
             </div>
             <a
               class="button button--ghost"
               href="https://www.facebook.com/jasza.trener/reviews/?id=61566884121724&amp;sk=reviews"
               target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Zobacz wszystkie opinie na Facebooku (nowa karta)"
-            >Zobacz wszystkie opinie</a>
+              rel="noopener"
+              data-track="home:opinie:facebook"
+            >Zobacz wszystkie opinie<span class="visually-hidden"> na Facebooku (nowa karta)</span></a>
           </div>
 
-          <div class="opinion-gallery-controls" data-reveal>
-            <button
-              class="opinion-gallery__control"
-              type="button"
-              data-opinion-gallery-prev
-              aria-label="Poprzednia opinia"
-              aria-controls="review-gallery"
-            >Wstecz</button>
-            <span class="opinion-gallery__status" aria-live="polite" aria-atomic="true">1 / 6</span>
-            <button
-              class="opinion-gallery__control"
-              type="button"
-              data-opinion-gallery-next
-              aria-label="Następna opinia"
-              aria-controls="review-gallery"
-            >Dalej</button>
-          </div>
-
-          <div class="opinion-gallery review-grid" id="review-gallery" aria-label="Wybrane opinie podopiecznych">
-            <article class="opinion-card-wrap review-card" data-reveal>
-              <div class="review-card__heading">
-                <span class="review-card__topic">Technika i bezpieczeństwo</span>
-                <span class="review-card__mark" aria-hidden="true">&ldquo;</span>
-              </div>
-              <blockquote class="review-card__quote">
+          <div class="opinions-grid">
+            <figure class="opinion-card" data-reveal>
+              <span class="pa-opinion__topic">Technika i bezpieczeństwo</span>
+              <blockquote class="opinion-card__quote">
                 <p>Łukasz zwraca ogromną uwagę na technikę, co daje mi poczucie bezpieczeństwa. Najlepszy trener!</p>
               </blockquote>
-              <footer class="review-card__footer">
-                <div class="review-card__author">
-                  <span class="review-card__initial" aria-hidden="true">M</span>
-                  <div>
-                    <strong>Magda</strong>
-                    <time datetime="2026-11-10">10.11.2026</time>
-                  </div>
-                </div>
-                <a
-                  class="review-card__link"
-                  href="https://www.facebook.com/m.malkinska/posts/pfbid0bnLB5BG3zKQGTS9uspXX8uZA8L54oXsjZG982LxSQdbCkmkt2qo1HnKUgCn4PkJfl"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Pełna opinia: Magda, Facebook (nowa karta)"
-                >Pełna opinia</a>
-              </footer>
-            </article>
+              <figcaption class="opinion-card__by pa-opinion__by">
+                <span><strong>Magda</strong> · <time datetime="2026-11-10">10.11.2026</time></span>
+                <a class="pa-opinion__link" href="https://www.facebook.com/m.malkinska/posts/pfbid0bnLB5BG3zKQGTS9uspXX8uZA8L54oXsjZG982LxSQdbCkmkt2qo1HnKUgCn4PkJfl" target="_blank" rel="noopener">Pełna opinia<span class="visually-hidden">: Magda, Facebook (nowa karta)</span></a>
+              </figcaption>
+            </figure>
 
-            <article class="opinion-card-wrap review-card" data-reveal>
-              <div class="review-card__heading">
-                <span class="review-card__topic">Wsparcie na każdym etapie</span>
-                <span class="review-card__mark" aria-hidden="true">&ldquo;</span>
-              </div>
-              <blockquote class="review-card__quote">
+            <figure class="opinion-card" data-reveal>
+              <span class="pa-opinion__topic">Wsparcie na każdym etapie</span>
+              <blockquote class="opinion-card__quote">
                 <p>zawsze mogę liczyć na wsparcie Łukasza, konkretne informacje zwrotne, opiekę i sugestie.</p>
               </blockquote>
-              <footer class="review-card__footer">
-                <div class="review-card__author">
-                  <span class="review-card__initial" aria-hidden="true">D</span>
-                  <div>
-                    <strong>Darek</strong>
-                    <time datetime="2026-09-09">09.09.2026</time>
-                  </div>
-                </div>
-                <a
-                  class="review-card__link"
-                  href="https://www.facebook.com/permalink.php?story_fbid=pfbid0t93FVkeEjjPFbfuPmbzvZ43RF8KAQCays9NyjdLGj1VxnaCST7DmUTxyGi4QYmPnl&amp;id=61574197007204"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Pełna opinia: Darek, Facebook (nowa karta)"
-                >Pełna opinia</a>
-              </footer>
-            </article>
+              <figcaption class="opinion-card__by pa-opinion__by">
+                <span><strong>Darek</strong> · <time datetime="2026-09-09">09.09.2026</time></span>
+                <a class="pa-opinion__link" href="https://www.facebook.com/permalink.php?story_fbid=pfbid0t93FVkeEjjPFbfuPmbzvZ43RF8KAQCays9NyjdLGj1VxnaCST7DmUTxyGi4QYmPnl&amp;id=61574197007204" target="_blank" rel="noopener">Pełna opinia<span class="visually-hidden">: Darek, Facebook (nowa karta)</span></a>
+              </figcaption>
+            </figure>
 
-            <article class="opinion-card-wrap review-card" data-reveal>
-              <div class="review-card__heading">
-                <span class="review-card__topic">Plan dopasowany do możliwości</span>
-                <span class="review-card__mark" aria-hidden="true">&ldquo;</span>
-              </div>
-              <blockquote class="review-card__quote">
+            <figure class="opinion-card" data-reveal>
+              <span class="pa-opinion__topic">Plan dopasowany do możliwości</span>
+              <blockquote class="opinion-card__quote">
                 <p>Dobrze przygotowany plan treningowy dostosowany do potrzeb i możliwości podopiecznego, fun z treningu !</p>
               </blockquote>
-              <footer class="review-card__footer">
-                <div class="review-card__author">
-                  <span class="review-card__initial" aria-hidden="true">E</span>
-                  <div>
-                    <strong>Emil</strong>
-                    <time datetime="2026-08-25">25.08.2026</time>
-                  </div>
-                </div>
-                <a
-                  class="review-card__link"
-                  href="https://www.facebook.com/emil.sadza/posts/pfbid02iuoKU29XXaXZqddjoHR8tnQmUXBJ3kgTetchM3KPdGY1FPpA24imxn2idr4wXBLol"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Pełna opinia: Emil, Facebook (nowa karta)"
-                >Pełna opinia</a>
-              </footer>
-            </article>
+              <figcaption class="opinion-card__by pa-opinion__by">
+                <span><strong>Emil</strong> · <time datetime="2026-08-25">25.08.2026</time></span>
+                <a class="pa-opinion__link" href="https://www.facebook.com/emil.sadza/posts/pfbid02iuoKU29XXaXZqddjoHR8tnQmUXBJ3kgTetchM3KPdGY1FPpA24imxn2idr4wXBLol" target="_blank" rel="noopener">Pełna opinia<span class="visually-hidden">: Emil, Facebook (nowa karta)</span></a>
+              </figcaption>
+            </figure>
 
-            <article class="opinion-card-wrap review-card" data-reveal>
-              <div class="review-card__heading">
-                <span class="review-card__topic">Podejście bez presji</span>
-                <span class="review-card__mark" aria-hidden="true">&ldquo;</span>
-              </div>
-              <blockquote class="review-card__quote">
+            <figure class="opinion-card" data-reveal>
+              <span class="pa-opinion__topic">Podejście bez presji</span>
+              <blockquote class="opinion-card__quote">
                 <p>trener Łukasz jest bardzo wyrozumiały i miły nie narzuca presji i dba o swoich podopiecznych&hellip;</p>
               </blockquote>
-              <footer class="review-card__footer">
-                <div class="review-card__author">
-                  <span class="review-card__initial" aria-hidden="true">D</span>
-                  <div>
-                    <strong>Dawid</strong>
-                    <time datetime="2026-11-09">09.11.2026</time>
-                  </div>
-                </div>
-                <a
-                  class="review-card__link"
-                  href="https://www.facebook.com/dawid.klis.10/posts/pfbid0dcUyiwDtXYkG1sP5PxMCW4jYM7jjMrFsTPGMfCWFRNWfa4sVgdg5ZzSB6J147G1ul"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Pełna opinia: Dawid, Facebook (nowa karta)"
-                >Pełna opinia</a>
-              </footer>
-            </article>
+              <figcaption class="opinion-card__by pa-opinion__by">
+                <span><strong>Dawid</strong> · <time datetime="2026-11-09">09.11.2026</time></span>
+                <a class="pa-opinion__link" href="https://www.facebook.com/dawid.klis.10/posts/pfbid0dcUyiwDtXYkG1sP5PxMCW4jYM7jjMrFsTPGMfCWFRNWfa4sVgdg5ZzSB6J147G1ul" target="_blank" rel="noopener">Pełna opinia<span class="visually-hidden">: Dawid, Facebook (nowa karta)</span></a>
+              </figcaption>
+            </figure>
 
-            <article class="opinion-card-wrap review-card" data-reveal>
-              <div class="review-card__heading">
-                <span class="review-card__topic">Wiedza i konkretne działanie</span>
-                <span class="review-card__mark" aria-hidden="true">&ldquo;</span>
-              </div>
-              <blockquote class="review-card__quote">
+            <figure class="opinion-card" data-reveal>
+              <span class="pa-opinion__topic">Wiedza i konkretne działanie</span>
+              <blockquote class="opinion-card__quote">
                 <p>polecam współpracę z Łukaszem, trener wie co robić i jak się do tego zabrać</p>
               </blockquote>
-              <footer class="review-card__footer">
-                <div class="review-card__author">
-                  <span class="review-card__initial" aria-hidden="true">P</span>
-                  <div>
-                    <strong>Paweł</strong>
-                    <time datetime="2026-11-11">11.11.2026</time>
-                  </div>
-                </div>
-                <a
-                  class="review-card__link"
-                  href="https://www.facebook.com/permalink.php?story_fbid=pfbid03pALP3jLHvDH3YenmyQsDErVC71wF1VPUBMv3zQbrjXhjzfWrmCSKHeDLLm1DSUcl&amp;id=100002375948514"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Pełna opinia: Paweł, Facebook (nowa karta)"
-                >Pełna opinia</a>
-              </footer>
-            </article>
+              <figcaption class="opinion-card__by pa-opinion__by">
+                <span><strong>Paweł</strong> · <time datetime="2026-11-11">11.11.2026</time></span>
+                <a class="pa-opinion__link" href="https://www.facebook.com/permalink.php?story_fbid=pfbid03pALP3jLHvDH3YenmyQsDErVC71wF1VPUBMv3zQbrjXhjzfWrmCSKHeDLLm1DSUcl&amp;id=100002375948514" target="_blank" rel="noopener">Pełna opinia<span class="visually-hidden">: Paweł, Facebook (nowa karta)</span></a>
+              </figcaption>
+            </figure>
 
-            <article class="opinion-card-wrap review-card" data-reveal>
-              <div class="review-card__heading">
-                <span class="review-card__topic">Kontakt i postępy</span>
-                <span class="review-card__mark" aria-hidden="true">&ldquo;</span>
-              </div>
-              <blockquote class="review-card__quote">
+            <figure class="opinion-card" data-reveal>
+              <span class="pa-opinion__topic">Kontakt i postępy</span>
+              <blockquote class="opinion-card__quote">
                 <p>Polecam trenera, dobry i regularny kontakt, porządne podejście jako trener. Udało mi się zrobić progress.</p>
               </blockquote>
-              <footer class="review-card__footer">
-                <div class="review-card__author">
-                  <span class="review-card__initial" aria-hidden="true">K</span>
-                  <div>
-                    <strong>Kamil</strong>
-                    <time datetime="2026-08-25">25.08.2026</time>
-                  </div>
-                </div>
-                <a
-                  class="review-card__link"
-                  href="https://www.facebook.com/kamil.tarapata.1/posts/pfbid0AwXEJ9QJAvgjHZXqGRv1RZ4LW9nbn9P7NntPXks334wfChtQyarvsNV4enCt5bSfl"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Pełna opinia: Kamil, Facebook (nowa karta)"
-                >Pełna opinia</a>
-              </footer>
-            </article>
+              <figcaption class="opinion-card__by pa-opinion__by">
+                <span><strong>Kamil</strong> · <time datetime="2026-08-25">25.08.2026</time></span>
+                <a class="pa-opinion__link" href="https://www.facebook.com/kamil.tarapata.1/posts/pfbid0AwXEJ9QJAvgjHZXqGRv1RZ4LW9nbn9P7NntPXks334wfChtQyarvsNV4enCt5bSfl" target="_blank" rel="noopener">Pełna opinia<span class="visually-hidden">: Kamil, Facebook (nowa karta)</span></a>
+              </figcaption>
+            </figure>
           </div>
 
-          <p class="opinions-note review-note" data-reveal>
-            Wybrane fragmenty publicznych rekomendacji z Facebooka.
-            Pod każdą kartą znajdziesz link do pełnej opinii.
-          </p>
-        </div>
-      </section>
-      <section class="section" id="faq">
-        <div class="container">
-          <div class="section-heading" data-reveal>
-            <span class="section-tag">FAQ</span>
-            <h2>Najczęstsze pytania</h2>
-          </div>
-
-          <div class="faq-list">
-            <article class="faq-item" data-reveal>
-              <button class="faq-question" type="button" aria-expanded="false">
-                <span>Jak wygląda współpraca online w praktyce?</span>
-                <span class="faq-icon" aria-hidden="true"></span>
-              </button>
-              <div class="faq-answer">
-                <p>
-                  Współpraca polega na stałym prowadzeniu Cię krok po kroku. Po
-                  wypełnieniu ankiety i ustaleniu szczegółów otrzymujesz
-                  indywidualny plan treningowy i żywieniowy. Jesteśmy w stałym
-                  kontakcie, a co 7-14 dni robimy raport, analizujemy postępy i
-                  wprowadzam korekty. Nie działasz sam - masz konkretne wsparcie
-                  na każdym etapie.
-                </p>
-              </div>
-            </article>
-
-            <article class="faq-item" data-reveal>
-              <button class="faq-question" type="button" aria-expanded="false">
-                <span>Jak często są raporty i co one obejmują?</span>
-                <span class="faq-icon" aria-hidden="true"></span>
-              </button>
-              <div class="faq-answer">
-                <p>
-                  Raporty robimy co 7-14 dni. Analizujemy wagę i obwody, zdjęcia
-                  sylwetki, Twoje odczucia i przebieg treningów oraz trzymanie
-                  diety. Na tej podstawie wprowadzam zmiany, żebyś cały czas
-                  robił progres.
-                </p>
-              </div>
-            </article>
-
-            <article class="faq-item" data-reveal>
-              <button class="faq-question" type="button" aria-expanded="false">
-                <span>Czy plan jest naprawdę indywidualny?</span>
-                <span class="faq-icon" aria-hidden="true"></span>
-              </button>
-              <div class="faq-answer">
-                <p>
-                  Tak. Każda współpraca zaczyna się od ankiety i często rozmowy.
-                  Plan jest dopasowany do Twojego celu, poziomu zaawansowania,
-                  stylu życia i pracy oraz dostępnego sprzętu. Nie korzystam z
-                  gotowych schematów.
-                </p>
-              </div>
-            </article>
-
-            <article class="faq-item" data-reveal>
-              <button class="faq-question" type="button" aria-expanded="false">
-                <span>Czy dam radę, jeśli dopiero zaczynam?</span>
-                <span class="faq-icon" aria-hidden="true"></span>
-              </button>
-              <div class="faq-answer">
-                <p>
-                  Tak. Plan jest dopasowany do Twojego poziomu - nawet jeśli
-                  zaczynasz od zera. Prowadzę Cię krok po kroku, więc dokładnie
-                  wiesz co robić i jak.
-                </p>
-              </div>
-            </article>
-
-            <article class="faq-item" data-reveal>
-              <button class="faq-question" type="button" aria-expanded="false">
-                <span>Czy dieta jest bardzo restrykcyjna?</span>
-                <span class="faq-icon" aria-hidden="true"></span>
-              </button>
-              <div class="faq-answer">
-                <p>
-                  Nie. Dieta jest dopasowana do Twojego stylu życia i
-                  możliwości. Celem jest efekt, który jesteś w stanie utrzymać -
-                  nie chwilowe "zaciskanie zębów".
-                </p>
-              </div>
-            </article>
-
-            <article class="faq-item" data-reveal>
-              <button class="faq-question" type="button" aria-expanded="false">
-                <span>Co jeśli nie widzę efektów?</span>
-                <span class="faq-icon" aria-hidden="true"></span>
-              </button>
-              <div class="faq-answer">
-                <p>
-                  Właśnie dlatego jest prowadzenie, raporty i korekty. Jeśli coś
-                  nie działa - zmieniamy to. Nie zostajesz z planem sam, tylko na
-                  bieżąco dopasowujemy wszystko do Twojego progresu.
-                </p>
-              </div>
-            </article>
-
-            <article class="faq-item" data-reveal>
-              <button class="faq-question" type="button" aria-expanded="false">
-                <span>Czy muszę mieć dostęp do siłowni?</span>
-                <span class="faq-icon" aria-hidden="true"></span>
-              </button>
-              <div class="faq-answer">
-                <p>
-                  Nie zawsze. Plan dopasowuję do Twoich możliwości - zarówno pod
-                  siłownię, jak i trening w domu.
-                </p>
-              </div>
-            </article>
-
-            <article class="faq-item" data-reveal>
-              <button class="faq-question" type="button" aria-expanded="false">
-                <span>Ile czasu potrzeba, żeby zobaczyć efekty?</span>
-                <span class="faq-icon" aria-hidden="true"></span>
-              </button>
-              <div class="faq-answer">
-                <p>
-                  Pierwsze efekty większość osób zauważa w ciągu kilku tygodni.
-                  Natomiast realna, większa zmiana sylwetki to proces, który
-                  wymaga czasu i konsekwencji - dlatego najlepsze efekty daje
-                  dłuższa współpraca.
-                </p>
-              </div>
-            </article>
-
-            <article class="faq-item" data-reveal>
-              <button class="faq-question" type="button" aria-expanded="false">
-                <span>Czym różni się prowadzenie online od samego planu?</span>
-                <span class="faq-icon" aria-hidden="true"></span>
-              </button>
-              <div class="faq-answer">
-                <p>
-                  Sam plan daje Ci kierunek. Prowadzenie daje Ci kontrolę
-                  postępów, korekty, wsparcie i większą pewność, że osiągniesz
-                  efekt. To największa różnica.
-                </p>
-              </div>
-            </article>
-
-            <article class="faq-item" data-reveal>
-              <button class="faq-question" type="button" aria-expanded="false">
-                <span>Jak zacząć współpracę?</span>
-                <span class="faq-icon" aria-hidden="true"></span>
-              </button>
-              <div class="faq-answer">
-                <p>
-                  Wystarczy, że się ze mną skontaktujesz. Przejdziemy przez
-                  ankietę, ustalimy szczegóły i zaczynamy współpracę dopasowaną
-                  do Ciebie.
-                </p>
-              </div>
-            </article>
-          </div>
-
-          <div class="faq-footnote" data-reveal>
-            Jeśli nadal masz pytania - napisz do mnie. Wyjaśnię wszystko i
-            zobaczymy, czy ta współpraca jest dla Ciebie.
+          <div class="section-more" data-reveal>
+            <p>Wybrane fragmenty publicznych rekomendacji z Facebooka. Pod każdą kartą znajdziesz link do pełnej opinii.</p>
+            <a class="more-link" href="/opinie/" data-track="home:opinie:wszystkie">Wszystkie opinie</a>
           </div>
         </div>
       </section>
 
-      <section class="section section--contrast" id="dodatkowe-efekty">
+      <section class="section" id="gymduet" aria-labelledby="gymduet-h">
         <div class="container">
           <div class="section-heading" data-reveal>
-            <span class="section-tag">Dodatkowe efekty</span>
-            <h2>Więcej realnych transformacji</h2>
+            <span class="section-tag">Moje narzędzie pracy</span>
+            <h2 id="gymduet-h">Prowadzę podopiecznych w aplikacji GymDuet</h2>
             <p>
-              Jeszcze kilka zdjęć z prowadzonych przemian. Różne punkty
-              startowe, różne cele, ale ten sam fundament: plan dopasowany do
-              osoby i konsekwentna praca.
+              Plan treningowy, cele żywieniowe, raporty i postępy masz w jednej
+              aplikacji w telefonie. Ja widzę każdy Twój trening i raport, więc
+              korekty wprowadzam na bieżąco, a nie po miesiącu.
             </p>
           </div>
 
-          <div class="transform-gallery">
-            <figure class="transform-gallery__item" data-reveal>
-              <img
-                class="transform-gallery__image"
-                src="./assets/transformacja-podopieczny-01.png"
-                alt="Transformacja podopiecznego 1 - zdjęcie przed i po"
-                loading="lazy"
-                decoding="async"
-              />
-              <span class="transform-gallery__badge" aria-hidden="true"
-                >Przed / po</span
-              >
-            </figure>
-
-            <figure class="transform-gallery__item" data-reveal>
-              <img
-                class="transform-gallery__image"
-                src="./assets/transformacja-podopieczny-02.png"
-                alt="Transformacja podopiecznego 2 - zdjęcie przed i po"
-                loading="lazy"
-                decoding="async"
-              />
-              <span class="transform-gallery__badge" aria-hidden="true"
-                >Przed / po</span
-              >
-            </figure>
-
-            <figure class="transform-gallery__item" data-reveal>
-              <img
-                class="transform-gallery__image"
-                src="./assets/transformacja-podopieczny-03.png"
-                alt="Transformacja podopiecznego 3 - zdjęcie przed i po"
-                loading="lazy"
-                decoding="async"
-              />
-              <span class="transform-gallery__badge" aria-hidden="true"
-                >Przed / po</span
-              >
-            </figure>
-
-            <figure class="transform-gallery__item" data-reveal>
-              <img
-                class="transform-gallery__image"
-                src="./assets/transformacja-podopieczny-04.png"
-                alt="Transformacja podopiecznego 4 - zdjęcie przed i po"
-                loading="lazy"
-                decoding="async"
-              />
-              <span class="transform-gallery__badge" aria-hidden="true"
-                >Przed / po</span
-              >
-            </figure>
-
-            <figure class="transform-gallery__item" data-reveal>
-              <img
-                class="transform-gallery__image"
-                src="./assets/transformacja-podopieczny-05.png"
-                alt="Transformacja podopiecznego 5 - zdjęcie przed i po"
-                loading="lazy"
-                decoding="async"
-              />
-              <span class="transform-gallery__badge" aria-hidden="true"
-                >Przed / po</span
-              >
-            </figure>
+          <div class="feature-grid">
+            <article class="feature-card" data-reveal>
+              <h3>Plan w telefonie</h3>
+              <p>Każdy dzień rozpisany: ćwiczenia, serie, powtórzenia i ciężary.</p>
+            </article>
+            <article class="feature-card" data-reveal>
+              <h3>Wynik z poprzedniego treningu</h3>
+              <p>Przy każdej serii widzisz, co zrobiłeś ostatnio, i wiesz, co poprawić.</p>
+            </article>
+            <article class="feature-card" data-reveal>
+              <h3>Raport z pomiarami i zdjęciami</h3>
+              <p>Waga, obwody, dieta i sylwetka w jednym raporcie – a ja odpowiadam korektą planu.</p>
+            </article>
           </div>
 
-          <p class="transform-gallery__note" data-reveal>
-            To tylko część efektów. Każda współpraca wygląda inaczej, bo jest
-            dopasowana do Twojego celu, możliwości i tempa działania.
-          </p>
+          <figure class="opinion-card gymduet-recommend" data-reveal>
+            <blockquote class="opinion-card__quote">
+              <p>„Bardzo polecam GymDuet – zarówno trenerom, jak i ich podopiecznym. Wszystko, czego potrzebujemy do współpracy, jest w jednym miejscu.”</p>
+            </blockquote>
+            <figcaption class="opinion-card__by">Łukasz Jaszczur, trener online</figcaption>
+          </figure>
+
+          <div class="button-row gymduet-actions" data-reveal>
+            <a class="button button--ghost" href="https://gymduet.pl/" target="_blank" rel="noopener" data-track="home:gymduet">Poznaj GymDuet</a>
+            <a class="button button--ghost" href="https://gymduet.pl/prowadzenie-podopiecznych-online" target="_blank" rel="noopener" data-track="home:gymduet-podopieczni">Jak wygląda prowadzenie online</a>
+            <a class="button button--ghost" href="https://gymduet.pl/dla-trenerow" target="_blank" rel="noopener" data-track="home:gymduet-trenerzy">Jesteś trenerem? GymDuet dla trenerów</a>
+          </div>
         </div>
       </section>
 
-      <section class="section section--cta" id="kontakt">
+      <section class="section section--cta" id="zacznij">
         <div class="container cta-panel" data-reveal>
           <div class="cta-panel__content">
             <span class="section-tag">Zrób pierwszy krok</span>
             <h2>Czas przestać zgadywać i zacząć działać</h2>
             <p>
-              Jeśli chcesz poprawić swoją sylwetkę, formę i pewność siebie -
+              Jeśli chcesz poprawić swoją sylwetkę, formę i pewność siebie –
               potrzebujesz systemu, nie kolejnego przypadku. Możesz dalej
               próbować sam i tracić miesiące na błędy. Albo zacząć działać z
               planem i prowadzeniem, które realnie daje efekty.
@@ -1595,236 +632,69 @@
               To, gdzie będziesz za kilka miesięcy, zależy od decyzji, którą
               podejmiesz teraz.
             </p>
-
             <div class="button-row">
-              <a class="button button--primary" href="#kontakt-kanaly" data-contact-open
-                >Zacznij współpracę</a
-              >
-              <a class="button button--ghost" href="#kontakt-kanaly" data-contact-open
-                >Napisz do mnie i sprawdź, czy to dla Ciebie</a
-              >
+              <a class="button button--primary" href="/kontakt/" data-track="home:cta-kontakt">Zacznij współpracę</a>
+              <a class="text-link" href="/faq/" data-track="home:cta-faq">Najczęstsze pytania</a>
             </div>
-
             <p class="cta-panel__note">
               Nie musisz robić wszystkiego idealnie. Musisz po prostu zacząć
               działać w dobrym kierunku.
             </p>
           </div>
 
-          <div class="contact-start" data-reveal>
-            <div>
-              <h3>Chcesz opowiedzieć mi więcej o swoim celu?</h3>
-              <p>Wypełnij ankietę startową albo skontaktuj się ze mną, żeby umówić bezpłatną rozmowę. Wspólnie ustalimy kolejny krok.</p>
+          <div class="pa-contact" data-track-form="contact">
+            <div class="pa-contact__start">
+              <span class="contact-card__label">Pierwszy kontakt</span>
+              <h3 class="pa-contact__title">Jak zacząć?</h3>
+              <p>Porozmawiajmy o Twoim celu. Podaj imię, e-mail albo numer do WhatsAppa i opcję, która Cię interesuje. Jeśli wolisz, możesz umówić się na bezpłatną rozmowę. Na tym etapie pomiń informacje o zdrowiu, wyniki badań i zdjęcia. Twoje zgłoszenie jest bezpłatne i do niczego Cię nie zobowiązuje.</p>
+              <div class="button-row">
+                <a class="button button--primary" href="mailto:jasza.trener@gmail.com?subject=Zapytanie%20o%20wsp%C3%B3%C5%82prac%C4%99&amp;body=Cze%C5%9B%C4%87%20%C5%81ukasz%2C%0D%0A%0D%0Achc%C4%99%20zapyta%C4%87%20o%20wsp%C3%B3%C5%82prac%C4%99.%0D%0A%0D%0AImi%C4%99%3A%0D%0APreferowany%20kana%C5%82%20kontaktu%20(e-mail%20albo%20WhatsApp)%3A%0D%0ANumer%20do%20WhatsAppa%20(tylko%20je%C5%9Bli%20wybierasz%20WhatsApp)%3A%0D%0AUs%C5%82uga%2C%20kt%C3%B3ra%20mnie%20interesuje%20(pierwszy%20miesi%C4%85c%201%3A1%20%2F%20pierwsze%203%20miesi%C4%85ce%201%3A1%20%2F%20plan%20treningowy%2012%E2%80%9316%20tygodni%20%2F%20komplet%20plan%C3%B3w%20%2F%20sama%20dieta%20%2F%20jeszcze%20nie%20wiem)%3A%0D%0AProsz%C4%99%20o%20telefon%20i%20bezp%C5%82atn%C4%85%20rozmow%C4%99%20(opcjonalnie%3A%20tak%20%2F%20nie)%3A%0D%0A" data-track="home:zapytaj" data-contact-channel="email">Zapytaj o współpracę</a>
+                <a class="button button--ghost" href="/kontakt/" data-track="home:rozmowa">Umów rozmowę</a>
+              </div>
+              <p class="pb-privacy-note">Łukasz Jaszczur Move Forward użyje podanych danych, żeby odpowiedzieć na Twoje zapytanie i na Twoją prośbę przygotować ofertę. Szczegóły i Twoje prawa znajdziesz w <a href="/polityka-prywatnosci.html" data-track="home:polityka">Polityce prywatności</a>.</p>
             </div>
-            <div class="button-row">
-              <a class="button button--primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdCUgYAZgoqLRIZIwnlb-H5y677I4j41W-VKaQDTQQ11y066w/viewform" target="_blank" rel="noopener noreferrer">Wypełnij ankietę startową</a>
-              <a class="button button--ghost" href="#kontakt-kanaly" data-contact-open>Umów rozmowę</a>
+
+            <div class="contact-grid pa-contact__grid">
+              <article class="contact-card">
+                <span class="contact-card__label">Instagram</span>
+                <p>Tu najłatwiej złapiesz pierwszy kontakt i przejdziesz dalej. @jasza.trener</p>
+                <a href="https://www.instagram.com/jasza.trener/" target="_blank" rel="noopener" data-track="contact:instagram" data-contact-channel="instagram">Otwórz profil</a>
+              </article>
+
+              <article class="contact-card">
+                <span class="contact-card__label">Messenger</span>
+                <p>Wygodna opcja, jeśli wolisz pierwszy kontakt przez Facebooka.</p>
+                <a href="https://m.me/jasza.trener" target="_blank" rel="noopener" data-track="contact:messenger" data-contact-channel="messenger">Przejdź do rozmowy</a>
+              </article>
+
+              <article class="contact-card">
+                <span class="contact-card__label">E-mail</span>
+                <p>Dobra opcja, jeśli chcesz od razu opisać cel i swoją sytuację. <a href="mailto:jasza.trener@gmail.com">jasza.trener@gmail.com</a></p>
+                <a href="mailto:jasza.trener@gmail.com?subject=Zapytanie%20o%20wsp%C3%B3%C5%82prac%C4%99&amp;body=Cze%C5%9B%C4%87%20%C5%81ukasz%2C%0D%0A%0D%0Achc%C4%99%20zapyta%C4%87%20o%20wsp%C3%B3%C5%82prac%C4%99.%0D%0A%0D%0AImi%C4%99%3A%0D%0APreferowany%20kana%C5%82%20kontaktu%20(e-mail%20albo%20WhatsApp)%3A%0D%0ANumer%20do%20WhatsAppa%20(tylko%20je%C5%9Bli%20wybierasz%20WhatsApp)%3A%0D%0AUs%C5%82uga%2C%20kt%C3%B3ra%20mnie%20interesuje%20(pierwszy%20miesi%C4%85c%201%3A1%20%2F%20pierwsze%203%20miesi%C4%85ce%201%3A1%20%2F%20plan%20treningowy%2012%E2%80%9316%20tygodni%20%2F%20komplet%20plan%C3%B3w%20%2F%20sama%20dieta%20%2F%20jeszcze%20nie%20wiem)%3A%0D%0AProsz%C4%99%20o%20telefon%20i%20bezp%C5%82atn%C4%85%20rozmow%C4%99%20(opcjonalnie%3A%20tak%20%2F%20nie)%3A%0D%0A" data-track="contact:email" data-contact-channel="email">Otwórz pocztę</a>
+              </article>
             </div>
-          </div>
 
-          <div class="contact-grid" id="kontakt-kanaly">
-            <article class="contact-card" data-reveal>
-              <span class="contact-card__label">Instagram</span>
-              <p>Tu najłatwiej złapiesz pierwszy kontakt i przejdziesz dalej.</p>
-              <a href="https://www.instagram.com/jasza.trener/" target="_blank" rel="noreferrer"
-                >Otwórz profil</a
-              >
-            </article>
-
-            <article class="contact-card" data-reveal>
-              <span class="contact-card__label">Messenger</span>
-              <p>Wygodna opcja, jeśli wolisz pierwszy kontakt przez Facebooka.</p>
-              <a href="https://m.me/jasza.trener" target="_blank" rel="noreferrer"
-                >Przejdź do rozmowy</a
-              >
-            </article>
-
-            <article class="contact-card" data-reveal>
-              <span class="contact-card__label">E-mail</span>
-              <p>Dobra opcja, jeśli chcesz od razu opisać cel i swoją sytuację.</p>
-              <a href="mailto:jasza.trener@gmail.com?subject=Chc%C4%99%20rozpocz%C4%85%C4%87%20wsp%C3%B3%C5%82prac%C4%99">Otwórz pocztę</a>
-            </article>
-
-            <article class="contact-card" data-reveal>
-              <span class="contact-card__label">WhatsApp</span>
-              <p>
-                Po pierwszym kontakcie przez wiadomość prywatną lub maila możemy
-                przejść na WhatsApp, zadzwonić i umówić konsultację.
-              </p>
-              <a href="mailto:jasza.trener@gmail.com">Napisz wiadomość lub maila</a>
-            </article>
+            <p class="pa-contact__note">
+              Po pierwszym kontakcie przez wiadomość prywatną lub maila możemy
+              przejść na WhatsApp, zadzwonić i umówić konsultację.
+            </p>
           </div>
         </div>
       </section>
     </main>
 
-    <aside class="process-notice" aria-label="Przypomnienie o współpracy" hidden>
-      <button class="process-notice__close" type="button" data-process-notice-close aria-label="Zamknij przypomnienie o współpracy">&times;</button>
-      <div aria-live="polite">
-        <p class="process-notice__eyebrow">Zanim zdecydujesz</p>
-        <h2>Zobacz, jak wygląda współpraca</h2>
-        <p>Od ankiety po plan i raporty. Poznaj sposób, w jaki będziemy pracować nad Twoim celem.</p>
-      </div>
-      <a class="button button--primary" href="#jak-to-dziala" data-process-notice-link>Poznaj 5 kroków współpracy</a>
-    </aside>
-
-    <div class="contact-chooser" hidden aria-hidden="true">
-      <div class="contact-chooser__backdrop" data-contact-close></div>
-      <div
-        class="contact-chooser__dialog"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="contact-chooser-title"
-      >
-        <div class="contact-chooser__top">
-          <div>
-            <p class="contact-chooser__eyebrow" id="contact-chooser-title">
-              Wybierz pierwszy krok
-            </p>
-            <p class="contact-chooser__subline">
-              Zdecyduj, który kanał kontaktu jest dla Ciebie najwygodniejszy
-            </p>
-          </div>
-
-          <button
-            class="contact-chooser__close"
-            type="button"
-            data-contact-close
-            aria-label="Zamknij wybór kontaktu"
-          >
-            Zamknij
-          </button>
-        </div>
-
-        <div class="contact-chooser__grid">
-          <a
-            class="contact-chooser__card"
-            href="https://www.instagram.com/jasza.trener/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <span class="contact-chooser__label">Instagram</span>
-            <strong>Otwórz profil</strong>
-            <p>Tu najłatwiej złapać pierwszy kontakt i przejść dalej.</p>
-          </a>
-
-          <a
-            class="contact-chooser__card"
-            href="https://m.me/jasza.trener"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <span class="contact-chooser__label">Messenger</span>
-            <strong>Przejdź do rozmowy</strong>
-            <p>Wygodna opcja, jeśli wolisz kontakt przez Facebooka.</p>
-          </a>
-
-          <a
-            class="contact-chooser__card"
-            href="mailto:jasza.trener@gmail.com?subject=Chc%C4%99%20rozpocz%C4%85%C4%87%20wsp%C3%B3%C5%82prac%C4%99"
-          >
-            <span class="contact-chooser__label">E-mail</span>
-            <strong>Otwórz pocztę</strong>
-            <p>Dobra opcja, jeśli chcesz od razu opisać swój cel.</p>
-          </a>
-        </div>
-
-        <p class="contact-chooser__note">
-          W wiadomości napisz, jaki masz cel i kiedy możemy porozmawiać.
-          Wspólnie ustalimy termin bezpłatnej konsultacji telefonicznej.
-        </p>
-        <a class="contact-chooser__form-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdCUgYAZgoqLRIZIwnlb-H5y677I4j41W-VKaQDTQQ11y066w/viewform" target="_blank" rel="noopener noreferrer">Wolisz opisać swoją sytuację? Wypełnij ankietę startową &rarr;</a>
-      </div>
-    </div>
-
-    <div class="opinion-lightbox" hidden aria-hidden="true">
-      <div class="opinion-lightbox__backdrop" data-opinion-close></div>
-      <div
-        class="opinion-lightbox__dialog"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="opinion-lightbox-title"
-      >
-        <div class="opinion-lightbox__top">
-          <div>
-            <p class="opinion-lightbox__eyebrow" id="opinion-lightbox-title">
-              Opinie podopiecznych
-            </p>
-            <p class="opinion-lightbox__subline">
-              Realne screeny rekomendacji
-            </p>
-          </div>
-
-          <div class="opinion-lightbox__actions">
-            <span class="opinion-lightbox__counter" aria-live="polite"></span>
-            <button
-              class="opinion-lightbox__close"
-              type="button"
-              data-opinion-close
-              aria-label="Zamknij podgląd opinii"
-            >
-              Zamknij
-            </button>
-          </div>
-        </div>
-
-        <div class="opinion-lightbox__viewer">
-          <button
-            class="opinion-lightbox__nav opinion-lightbox__nav--prev"
-            type="button"
-            data-opinion-prev
-            aria-label="Poprzednia opinia"
-          >
-            &lt;
-          </button>
-
-          <img class="opinion-lightbox__image" src="" alt="" />
-
-          <button
-            class="opinion-lightbox__nav opinion-lightbox__nav--next"
-            type="button"
-            data-opinion-next
-            aria-label="Następna opinia"
-          >
-            &gt;
-          </button>
-        </div>
-
-        <p class="opinion-lightbox__caption">
-          Realny screen rekomendacji od podopiecznego.
-        </p>
-      </div>
-    </div>
-
-    <dialog class="certificate-viewer" aria-labelledby="certificate-viewer-title">
-      <div class="certificate-viewer__top">
-        <div>
-          <h2 id="certificate-viewer-title">Dokument potwierdzający kwalifikacje</h2>
-          <p data-certificate-meta></p>
-        </div>
-        <button class="certificate-viewer__button" type="button" data-certificate-close aria-label="Zamknij podgląd dokumentu" autofocus>Zamknij</button>
-      </div>
-      <img class="certificate-viewer__image" alt="" />
-      <div class="certificate-viewer__controls">
-        <button class="certificate-viewer__button" type="button" data-certificate-prev aria-label="Poprzedni dokument">Poprzedni</button>
-        <span data-certificate-status aria-live="polite"></span>
-        <button class="certificate-viewer__button" type="button" data-certificate-next aria-label="Następny dokument">Następny</button>
-      </div>
-      <a class="certificate-viewer__original" target="_blank" rel="noopener" data-certificate-original>Otwórz w pełnym rozmiarze</a>
-    </dialog>
-
-    <dialog class="coaching-picker" aria-labelledby="coaching-title">
-      <div class="coaching-picker__top">
+    <dialog class="pa-quiz" aria-labelledby="coaching-title">
+      <div class="pa-quiz__top">
         <span class="section-tag">Pierwszy krok do zmiany</span>
-        <button class="coaching-picker__close" type="button" data-coaching-close aria-label="Zamknij dobór współpracy">&times;</button>
+        <button class="pa-quiz__close" type="button" data-coaching-close aria-label="Zamknij dobór współpracy">&times;</button>
       </div>
       <div data-coaching-intro>
-        <p class="coaching-picker__eyebrow">Twój cel ma znaczenie</p>
+        <p class="pa-quiz__eyebrow">Twój cel ma znaczenie</p>
         <h2 id="coaching-title">Od czego zaczniemy Twoją zmianę?</h2>
-        <p class="coaching-picker__lead">3 krótkie pytania. Sprawdź, jak mogę Ci pomóc, i wybierz swój kolejny krok.</p>
+        <p class="pa-quiz__lead">3 krótkie pytania. Sprawdź, jak mogę Ci pomóc, i wybierz swój kolejny krok.</p>
       </div>
-      <form class="coaching-picker__form">
-        <p class="coaching-picker__progress" aria-live="polite">Pytanie <span data-coaching-step-number>1</span> z 3</p>
+      <form class="pa-quiz__form">
+        <p class="pa-quiz__progress" aria-live="polite">Pytanie <span data-coaching-step-number>1</span> z 3</p>
         <fieldset data-coaching-step>
           <legend>Co jest teraz Twoim głównym celem?</legend>
           <label><input type="radio" name="goal" value="redukcja" required /><span>Chcę zredukować tkankę tłuszczową</span></label>
@@ -1844,22 +714,22 @@
           <label><input type="radio" name="support" value="plan" required /><span>Planu, który będę realizować samodzielnie</span></label>
           <label><input type="radio" name="support" value="rozmowa" required /><span>Chcę porozmawiać i wspólnie to ustalić</span></label>
         </fieldset>
-        <div class="coaching-picker__actions">
-          <button class="coaching-picker__back" type="button" data-coaching-back hidden>Wstecz</button>
+        <div class="pa-quiz__actions">
+          <button class="pa-quiz__back" type="button" data-coaching-back hidden>Wstecz</button>
           <button class="button button--primary" type="submit" data-coaching-next>Dalej &rarr;</button>
         </div>
       </form>
-      <div class="coaching-picker__result" data-coaching-result hidden>
-        <span class="coaching-picker__eyebrow">Twój punkt startowy</span>
+      <div class="pa-quiz__result" data-coaching-result hidden>
+        <span class="pa-quiz__eyebrow">Twój punkt startowy</span>
         <h3 data-coaching-result-title></h3>
         <p data-coaching-result-text></p>
-        <p class="coaching-picker__summary" data-coaching-summary></p>
-        <a class="button button--primary button--full" data-coaching-email href="mailto:jasza.trener@gmail.com">Omów mój cel przez e-mail</a>
-        <button class="button button--ghost button--full" type="button" data-contact-open>Wybierz inny kontakt lub umów rozmowę</button>
-        <a class="coaching-picker__form-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdCUgYAZgoqLRIZIwnlb-H5y677I4j41W-VKaQDTQQ11y066w/viewform" target="_blank" rel="noopener noreferrer">Chcę zacząć od pełnej ankiety &rarr;</a>
-        <button class="coaching-picker__back" type="button" data-coaching-restart>Zmień odpowiedzi</button>
+        <p class="pa-quiz__summary" data-coaching-summary></p>
+        <a class="button button--primary button--full" data-coaching-email href="/kontakt/" data-chron="mail" data-track="quiz:email">Omów mój cel przez e-mail</a>
+        <a class="button button--ghost button--full" href="/kontakt/" data-track="quiz:kontakt">Wybierz inny kontakt lub umów rozmowę</a>
+        <p class="pb-privacy-note">Łukasz Jaszczur Move Forward użyje podanych danych, żeby odpowiedzieć na Twoje zapytanie i na Twoją prośbę przygotować ofertę. Szczegóły i Twoje prawa znajdziesz w <a href="/polityka-prywatnosci.html" data-track="quiz:polityka">Polityce prywatności</a>.</p>
+        <button class="pa-quiz__back" type="button" data-coaching-restart>Zmień odpowiedzi</button>
       </div>
-      <button class="coaching-picker__later" type="button" data-coaching-close>Teraz chcę obejrzeć stronę</button>
+      <button class="pa-quiz__later" type="button" data-coaching-close>Teraz chcę obejrzeć stronę</button>
     </dialog>
 
     <footer class="site-footer">
@@ -1867,23 +737,30 @@
         <div>
           <p class="site-footer__brand">Łukasz Jaszczur / jaszatrener.pl</p>
           <p class="site-footer__copy">
-            Oferta trenera personalnego online dla osób, które chcą osiągnąć
-            sylwetkę, z której będą dumne.
+            Trener personalny online • prowadzenie 1:1.
           </p>
         </div>
 
-        <div class="site-footer__links">
-          <a href="https://www.instagram.com/jasza.trener/" target="_blank" rel="noreferrer"
-            >Instagram</a
-          >
-          <a href="https://www.facebook.com/jasza.trener" target="_blank" rel="noreferrer"
-            >Facebook</a
-          >
-          <a href="#kontakt">Kontakt</a>
-          <a href="./polityka-prywatnosci.html">Polityka prywatności</a>
-          <a href="./regulamin.html">Regulamin</a>
-        </div>
+        <nav class="site-footer__links site-footer__links--pages" aria-label="Strony serwisu">
+          <a href="/" aria-current="page" data-track="footer:start">Start</a>
+          <a href="/oferta/" data-track="footer:oferta">Oferta</a>
+          <a href="/metamorfozy/" data-track="footer:metamorfozy">Metamorfozy</a>
+          <a href="/jak-to-dziala/" data-track="footer:jak-to-dziala">Jak to działa</a>
+          <a href="/opinie/" data-track="footer:opinie">Opinie</a>
+          <a href="/o-mnie/" data-track="footer:o-mnie">O mnie</a>
+          <a href="/faq/" data-track="footer:faq">FAQ</a>
+          <a href="/kontakt/" data-track="footer:kontakt">Kontakt</a>
+        </nav>
 
+        <nav class="site-footer__links" aria-label="Media społecznościowe i dokumenty">
+          <a href="https://www.instagram.com/jasza.trener/" target="_blank" rel="noopener" data-track="footer:instagram">Instagram</a>
+          <a href="https://www.facebook.com/jasza.trener" target="_blank" rel="noopener" data-track="footer:facebook">Facebook</a>
+          <a href="/regulamin.html" data-track="footer:regulamin">Regulamin i formularz odstąpienia</a>
+          <a href="/polityka-prywatnosci.html" data-track="footer:polityka">Polityka prywatności</a>
+          <a href="/kontakt/" data-track="footer:kontakt-dokumenty">Kontakt</a>
+        </nav>
+
+        <p class="site-footer__meta site-footer__company">Łukasz Jaszczur Move Forward • ul. Karola Szamoty 1A, 07-100 Węgrów • NIP 8241825746 • CEIDG • <a href="mailto:jasza.trener@gmail.com" data-track="footer:email">jasza.trener@gmail.com</a></p>
         <p class="site-footer__meta">
           © <span id="currentYear"></span> Łukasz Jaszczur. Wszelkie prawa
           zastrzeżone.
@@ -1892,11 +769,14 @@
     </footer>
 
     <div class="mobile-cta">
-      <a class="button button--primary button--full" href="#kontakt-kanaly" data-contact-open
+      <a class="button button--primary button--full" href="/kontakt/" data-track="mobile:cta"
         >Zacznij współpracę</a
       >
     </div>
 
-    <script src="./script.js?v=20261122-layout-2"></script>
+    <script src="/assets/kontakt.js" defer></script>
+    <script src="/script.js"></script>
+    <script src="/assets/pop-a.js" defer></script>
+      <script src="/assets/pop-e.js" defer></script>
   </body>
 </html>

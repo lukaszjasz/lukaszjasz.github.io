@@ -1,0 +1,213 @@
+/* ==========================================================================
+   Poprawki C: /opinie (karty opinii z Facebooka + belka rekomendacji)
+   i /metamorfozy (karta wyróżniona Maćka + galeria „Więcej realnych transformacji”).
+   Tylko istniejące zmienne makiety ze styles.css.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Opinie: belka „100% poleceń z 25 opinii”
+   -------------------------------------------------------------------------- */
+
+.pc-source {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  margin-bottom: 2rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius-lg);
+  background: var(--accent-soft);
+}
+
+.pc-source__summary {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.pc-source__label {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.pc-source__value {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.pc-source__value span {
+  color: var(--accent-warm);
+}
+
+/* --------------------------------------------------------------------------
+   Opinie: karta
+   -------------------------------------------------------------------------- */
+
+.pc-opinion__topic {
+  color: var(--accent-warm);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.pc-opinion .opinion-card__quote {
+  padding-top: 1.6rem;
+}
+
+.pc-opinion__by {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.pc-opinion__initial {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--accent-line);
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.pc-opinion__author {
+  display: grid;
+  gap: 0.1rem;
+  margin-right: auto;
+}
+
+.pc-opinion__author strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.pc-opinion__author time {
+  font-size: 0.82rem;
+}
+
+.pc-opinion__link {
+  color: var(--accent-warm);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.pc-opinion__link:hover,
+.pc-opinion__link:focus-visible {
+  color: var(--text);
+}
+
+/* --------------------------------------------------------------------------
+   Metamorfozy: karta wyróżniona (porównanie + zdjęcie z zawodów)
+   -------------------------------------------------------------------------- */
+
+.pc-result__pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px;
+}
+
+@media (min-width: 720px) {
+  .pc-results .pc-result--featured {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 960px) {
+  .pc-results .pc-result--featured {
+    grid-column: span 2;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Metamorfozy: galeria „Więcej realnych transformacji”
+   -------------------------------------------------------------------------- */
+
+.pc-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.pc-gallery__item {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--bg-strong);
+}
+
+.pc-gallery__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.pc-gallery__item:hover .pc-gallery__image {
+  transform: scale(1.03);
+}
+
+.pc-gallery__badge {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface-elevated);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.pc-gallery__note {
+  max-width: 48rem;
+  margin: 2rem 0 0;
+  color: var(--muted);
+}
+
+@media (min-width: 720px) {
+  .pc-gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gutter);
+  }
+}
+
+@media (min-width: 1200px) {
+  .pc-gallery {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pc-gallery__image {
+    transition: none;
+  }
+
+  .pc-gallery__item:hover .pc-gallery__image {
+    transform: none;
+  }
+}

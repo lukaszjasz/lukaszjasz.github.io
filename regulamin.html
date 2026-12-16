@@ -3,85 +3,452 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Informacje dotyczące regulaminu współpracy Łukasza Jaszczura."
-    />
-    <meta name="theme-color" content="#0a0f10" />
+    <script>
+      // Animacje wejścia tylko z działającym skryptem; gdy script.js nie ruszy w 3 s, treść zostaje widoczna.
+      document.documentElement.classList.add("js");
+      setTimeout(function () {
+        if (!window.revealReady) document.documentElement.classList.remove("js");
+      }, 3000);
+    </script>
     <title>Regulamin | Łukasz Jaszczur</title>
-    <link rel="stylesheet" href="./styles.css?v=20261123-credentials-1" />
+    <meta name="description" content="Regulamin współpracy online z Łukaszem Jaszczurem (wersja 9): usługi i ceny, zawarcie umowy, terminy, odstąpienie, przerwy, reklamacje i formularz odstąpienia." />
+    <link rel="canonical" href="https://jaszatrener.pl/regulamin.html" />
+    <meta name="theme-color" content="#0a0f10" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:site_name" content="jaszatrener.pl" />
+    <meta property="og:url" content="https://jaszatrener.pl/regulamin.html" />
+    <meta property="og:title" content="Regulamin | Łukasz Jaszczur" />
+    <meta property="og:description" content="Regulamin współpracy online z Łukaszem Jaszczurem (wersja 9): usługi i ceny, zawarcie umowy, terminy, odstąpienie, przerwy, reklamacje i formularz odstąpienia." />
+    <meta property="og:image" content="https://jaszatrener.pl/assets/img/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- Fonty hostowane lokalnie (assets/fonts.css, licencja OFL) — bez połączeń z Google. -->
+    <link rel="preload" href="/assets/fonts/manrope-latin-7.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/fonts.css" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/assets/podstrony-b.css" />
+    <link rel="stylesheet" href="/assets/pop-d.css" />
+      <link rel="stylesheet" href="/assets/pop-e.css" />
   </head>
-  <body class="legal-page">
+  <body>
+    <a class="skip-link" href="#tresc">Przejdź do treści</a>
     <div class="site-glow site-glow--one" aria-hidden="true"></div>
     <div class="site-glow site-glow--two" aria-hidden="true"></div>
 
-    <header class="site-header is-scrolled">
+    <header class="site-header" id="top">
       <div class="container site-header__inner">
-        <a class="brand" href="./index.html#hero" aria-label="Wróć na stronę główną">
+        <a class="brand" href="/" data-track="nav:logo" aria-label="Łukasz Jaszczur, jaszatrener.pl — strona główna">
           <span class="brand__name">Łukasz Jaszczur</span>
           <span class="brand__domain">jaszatrener.pl</span>
         </a>
 
-        <a class="button button--ghost" href="./index.html">Wróć na stronę główną</a>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Otwórz menu"
+        >
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="Nawigacja główna">
+          <a href="/oferta/" data-track="nav:oferta">Oferta</a>
+          <a href="/metamorfozy/" data-track="nav:metamorfozy">Metamorfozy</a>
+          <a href="/jak-to-dziala/" data-track="nav:jak-to-dziala">Jak to działa</a>
+          <a href="/opinie/" data-track="nav:opinie">Opinie</a>
+          <a href="/o-mnie/" data-track="nav:o-mnie">O mnie</a>
+          <a href="/faq/" data-track="nav:faq">FAQ</a>
+          <a class="site-nav__cta" href="/kontakt/" data-track="nav:kontakt">Kontakt</a>
+        </nav>
       </div>
     </header>
 
-    <main>
-      <section class="section">
-        <div class="container legal-panel">
-          <div class="section-heading">
-            <span class="section-tag">Informacja</span>
-            <h1>Regulamin</h1>
-            <p>
-              Pełny regulamin strony i współpracy online jest obecnie w przygotowaniu.
-            </p>
+    <main id="tresc">
+      <section class="section legal pb-legal">
+        <div class="container legal__inner">
+            <nav class="breadcrumbs" aria-label="Okruszki">
+              <ol>
+                <li><a href="/">Start</a></li>
+                <li><span aria-current="page">Regulamin</span></li>
+              </ol>
+            </nav>
+          <span class="section-tag">Dokumenty</span>
+          <h1>Regulamin współpracy online</h1>
+          <p class="legal__meta">Wersja 9 • Dotyczy nowych umów zawartych od dnia publikacji tej wersji na jaszatrener.pl.</p>
+          <p class="legal__meta">Data publikacji: <time datetime="2026-12-16">16 grudnia 2026 r.</time></p>
+          <div class="button-row legal__download">
+            <a class="button button--ghost" href="/assets/JASZA_regulamin_klienta_v9.pdf" download data-track="regulamin:pdf">Pobierz regulamin (PDF)</a>
           </div>
 
-          <article class="panel-card">
-            <p class="panel-card__strong">
-              Finalna wersja regulaminu zostanie opublikowana przed uruchomieniem
-              formularza kontaktowego i pełnej ścieżki rozpoczęcia współpracy przez stronę.
-            </p>
-            <p>
-              Aktualnie szczegóły współpracy, sposób kontaktu, zakres prowadzenia
-              oraz zasady rozpoczęcia ustalane są indywidualnie przed startem.
-            </p>
-            <p>
-              Jeśli chcesz poznać bieżące warunki współpracy jeszcze przed publikacją
-              pełnej wersji regulaminu, napisz na:
-              <a href="mailto:jasza.trener@gmail.com">jasza.trener@gmail.com</a>.
-            </p>
+          <h2 id="par-1">§ 1. Kto świadczy usługę</h2>
+          <p>
+            Usługi świadczę jako Łukasz Jaszczur Move Forward, ul. Karola Szamoty 1A, 07-100 Węgrów, NIP 8241825746,
+            wpis do CEIDG prowadzonej przez ministra właściwego do spraw gospodarki. Na ten adres możesz kierować również
+            reklamacje i oświadczenia.
+          </p>
+          <p>
+            E-mail: <a href="mailto:jasza.trener@gmail.com">jasza.trener@gmail.com</a>. Numer telefonu do szybkiego kontaktu otrzymasz
+            w podsumowaniu warunków przed złożeniem płatnego zamówienia. Za kontakt płacisz tylko
+            według zwykłej taryfy swojego operatora.
+          </p>
+          <p>
+            Na stronie możesz bez konta przeglądać ofertę, skorzystać z krótkiego doboru usługi i wysłać
+            zapytanie. Korzystanie z tych funkcji jest bezpłatne, zaczyna się przy ich uruchomieniu i kończy po
+            wyjściu ze strony lub wysłaniu zapytania. Możesz przerwać w dowolnym momencie. Reklamacje
+            tych funkcji opisuje § 10.
+          </p>
 
-            <div class="button-row">
-              <a class="button button--primary" href="./index.html#kontakt">
-                Przejdź do kontaktu
-              </a>
-              <a class="button button--ghost" href="./polityka-prywatnosci.html">
-                Zobacz politykę prywatności
-              </a>
-            </div>
-          </article>
+          <h2 id="par-2">§ 2. Usługi i ceny końcowe</h2>
+          <div class="compare-wrap legal__table">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th scope="col">Pierwszy pakiet 1:1</th>
+                  <th scope="col">Odrębne ceny świadczeń</th>
+                  <th scope="col">Razem</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">1 miesiąc</th>
+                  <td>249 zł + 51 zł</td>
+                  <td><span class="compare-price">300 zł</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">3 miesiące</th>
+                  <td>249 zł + 551 zł</td>
+                  <td><span class="compare-price">800 zł</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            <strong>A. Przygotowanie planów • 249 zł.</strong> Na początku analizuję Twoje potrzeby, układam i przekazuję
+            w całości indywidualny plan treningowy, plan żywieniowy oraz makro, czyli docelową ilość białka,
+            tłuszczów i węglowodanów. To świadczenie ma odrębną cenę i jest dostępne także osobno.
+          </p>
+          <p>
+            <strong>B. Prowadzenie • 51 zł albo 551 zł.</strong> Przez wybrany okres zapewniam kontakt, analizę raportów
+            i postępów co 7–14 dni oraz potrzebne korekty treningu i diety. Obie pozycje rozliczamy według
+            cen podanych przed zakupem. Ceny zawierają wszystkie podatki.
+          </p>
+          <p>
+            Jednorazowo możesz wybrać plan treningowy na 12–16 tygodni z makro za 219 zł, komplet
+            planów z makro za 249 zł albo sam plan żywieniowy z makro za 120 zł. Te usługi nie obejmują
+            stałego prowadzenia. Zasady poprawek określa § 5.
+          </p>
+          <p>
+            Kontynuacja kosztuje standardowo 300 zł za miesiąc lub 800 zł z góry za 3 miesiące. Przy dalszym
+            prowadzeniu bez zamówienia odrębnego, nowego kompletu planów cała cena dotyczy opieki, w tym bieżących
+            zmian. Za wcześniejsze plany nie płacisz drugi raz.
+          </p>
+          <p>
+            Możemy indywidualnie uzgodnić inną cenę. Cena końcowa i okres, którego dotyczy, znajdą się w podsumowaniu
+            przed zamówieniem. Indywidualne warunki nie przedłużają się automatycznie. Zmiana cennika nie wpływa na
+            zawarte umowy.
+          </p>
+
+          <p class="legal__group"><strong>Zamówienie i terminy</strong> Zgłoszenie jest bezpłatne. Każdy płatny okres wymaga Twojej akceptacji.</p>
+
+          <h2 id="par-3">§ 3. Zawarcie umowy</h2>
+          <ol>
+            <li>Piszesz do mnie albo wysyłasz formularz. Ustalamy cel, zakres, kanał kontaktu i daty. Rozmowa telefoniczna, odpowiedzi w ankiecie i samo zapytanie nie tworzą obowiązku zapłaty. Dla osoby niepełnoletniej umowę zawiera rodzic lub inny przedstawiciel ustawowy, po uzgodnieniu ze mną zakresu usługi.</li>
+            <li>Przed zamówieniem przez WhatsApp albo e-mail przekazuję Ci podsumowanie z moimi danymi i telefonem, zakresem, cenami, czasem trwania, warunkami rozpoczęcia i płatności, załączonym PDF-em z regulaminem, pouczeniem i formularzem odstąpienia oraz linkiem do polityki prywatności. Możesz poprawić dane i zadać pytania przed akceptacją.</li>
+            <li>Umowę zawieramy, kiedy dociera do mnie Twoja wiadomość przez WhatsApp lub e-mail z jednoznaczną akceptacją oferty i obowiązku zapłaty. Potwierdzenie umowy, wybrane warunki i złożone oświadczenia przekazuję niezwłocznie na trwałym nośniku przed rozpoczęciem usługi, np. jako dokument PDF, który możesz zapisać i odtwarzać w niezmienionej postaci. Jeśli wybrany kanał na to nie pozwala, uzgodnimy inny trwały sposób doręczenia.</li>
+          </ol>
+          <p>
+            <strong>Przykładowa odpowiedź.</strong> „Potwierdzam otrzymanie regulaminu v9 i podsumowania. Akceptuję opisany zakres,
+            ceny oraz czas trwania i zamawiam usługę z obowiązkiem zapłaty podanej kwoty”. Jeśli chcesz zacząć przed
+            upływem 14 dni, przeczytaj § 8 i wyślij też osobne oświadczenie.
+          </p>
+
+          <h2 id="par-4">§ 4. Płatność i czas trwania</h2>
+          <p>
+            Płacisz z góry przelewem w terminie i na rachunek z podsumowania. Możesz opłacić obie pozycje jednym
+            przelewem. Nie ma dodatkowych opłat ani automatycznego odnowienia. Jeśli brakuje płatności lub koniecznych
+            informacji, wskażę braki i wyznaczę odpowiedni dodatkowy termin, uprzedzając o możliwym odstąpieniu od umowy
+            na zasadach ustawowych.
+          </p>
+
+          <h2 id="par-5">§ 5. Przygotowanie i wydanie planów</h2>
+          <p>
+            Termin na przekazanie planów wynosi 7 dni kalendarzowych. Liczę go od dnia po spełnieniu ostatniego warunku:
+            otrzymaniu zapłaty, kompletu uzgodnionych informacji potrzebnych do planu oraz upływie terminu odstąpienia
+            albo otrzymaniu Twojego prawidłowego żądania wcześniejszego startu. Jeśli uzgodnimy późniejszy termin
+            rozpoczęcia pracy, liczymy od niego. Potwierdzę termin przekazania materiałów i poinformuję o konkretnych
+            brakach. Termin nie biegnie od nowa przez pytania niezwiązane z wykonaniem planu.
+          </p>
+          <p>
+            Przy zakupie jednorazowym masz 7 dni od otrzymania materiałów na przesłanie jednej zbiorczej listy uwag.
+            Wprowadzę jedną bezpłatną turę zmian w ramach ustalonego celu i zakresu w ciągu 7 dni od otrzymania uwag.
+            Nowy cel lub inny zakres wycenię przed rozpoczęciem dodatkowej pracy. Usunięcie niezgodności z umową nie
+            wykorzystuje tury poprawek i nie podlega temu limitowi.
+          </p>
+
+          <p class="legal__group"><strong>Jak pracujemy na co dzień</strong> Prowadzenie, raporty i korzystanie z materiałów</p>
+
+          <h2 id="par-5-prowadzenie">§ 5a. Prowadzenie i kontakt</h2>
+          <p>
+            Okres prowadzenia zaczyna się po udostępnieniu wszystkich planów, w dniu ich przekazania lub w uzgodnionym
+            późniejszym dniu. Przy kontynuacji obowiązuje data z podsumowania. Potwierdzę daty początku i końca oraz
+            godzinę startu. Pakiet kończy się o tej samej godzinie po upływie jednego albo trzech miesięcy, a gdy brakuje
+            takiej daty, w ostatnim dniu miesiąca. Liczę dni kalendarzowe między tymi datami, bez dodawania dnia
+            zakończenia.
+          </p>
+          <p>
+            Na wiadomości w ramach prowadzenia odpowiadam w ciągu 2 dni roboczych. O planowanej nieobecności informuję
+            co najmniej 3 dni kalendarzowe wcześniej. Podczas zapowiedzianej nieobecności odpowiadam w ciągu 5 dni
+            roboczych. O nagłej przeszkodzie informuję, gdy tylko jest to możliwe. Dni robocze to poniedziałek–piątek
+            poza polskimi świętami ustawowymi. Dzień otrzymania wiadomości pomijam przy liczeniu terminu.
+          </p>
+          <p>
+            Raporty przesyłasz co 7–14 dni według ustalonego harmonogramu. Jeśli raport nie dotrze, przypomnę Ci o nim.
+            Bez danych nie zawsze mogę wprowadzić zmiany. Sam brak raportów, treningów lub odpowiedzi nie zatrzymuje
+            okresu, jeśli zapewniam uzgodnioną opiekę, pozostaję dostępny i mogę wykonywać korekty. Tak samo rozliczamy
+            zapowiedziany urlop, gdy realizuję usługę.
+          </p>
+          <p>
+            Jeśli nie mogę zapewnić uzgodnionej opieki, poinformuję Cię i uzgodnimy przedłużenie o czas przerwy albo
+            zwrócę kwotę za niezrealizowany okres. Nie odbiera Ci to innych uprawnień.
+          </p>
+
+          <h2 id="par-6">§ 6. Materiały i narzędzia</h2>
+          <p>
+            Podawaj zgodne z prawdą, aktualne informacje. Korzystaj z planów na własne potrzeby. Nie publikuj ich ani nie
+            odsprzedawaj bez mojej zgody. Zachowujesz ustawowy dozwolony użytek i możliwość konsultacji materiałów ze
+            specjalistą. Nie przesyłaj treści bezprawnych.
+          </p>
+          <p>
+            Potrzebujesz internetu, aktualnej przeglądarki, dostępu do e-maila lub WhatsAppa i czytnika PDF. Jeśli
+            wybierzemy GymDuet, WhatsApp lub arkusz, przed zamówieniem podam wymagania, zasady dostępu i format. Przy
+            awarii ustalimy zastępczy, bezpieczny sposób kontaktu. Nie udostępniaj haseł i sprawdzaj nadawcę wiadomości.
+          </p>
+
+          <h2 id="par-7">§ 7. Zdrowie i odpowiedzialność</h2>
+          <p>
+            Moje wsparcie treningowe i żywieniowe nie zastępuje konsultacji medycznej. Przy wątpliwościach zdrowotnych
+            skonsultuj się z lekarzem przed startem. Jeśli poczujesz ból lub zasłabniesz, przerwij wysiłek. Nie
+            gwarantuję konkretnego wyniku. Odpowiadam za należyte wykonanie umowy.
+          </p>
+
+          <p class="legal__group"><strong>Odstąpienie w ciągu 14 dni</strong> Pouczenie dotyczące umowy zawartej na odległość</p>
+
+          <h2 id="par-8">§ 8. Kto i w jakim terminie może odstąpić</h2>
+          <p>
+            Konsument może bez podania przyczyny odstąpić od umowy w ciągu 14 dni od jej zawarcia. Prawo to przysługuje
+            też osobie fizycznej zawierającej umowę bezpośrednio związaną z jej działalnością gospodarczą, jeśli z treści
+            umowy wynika, że nie ma ona dla tej osoby charakteru zawodowego, w szczególności w świetle wpisu w CEIDG.
+          </p>
+          <p>
+            Dnia zawarcia umowy nie wliczasz do terminu. Jeśli ostatni dzień wypada w sobotę lub dzień ustawowo wolny od
+            pracy, termin kończy się następnego dnia, który nie jest sobotą ani takim dniem wolnym. Jeżeli nie poinformuję
+            Cię o prawie odstąpienia, prawo to wygasa dopiero po kolejnych 12 miesiącach. Jeśli w tym czasie przekażę
+            pouczenie, masz 14 dni od jego otrzymania.
+          </p>
+          <p>
+            Wystarczy jednoznaczne oświadczenie wysłane przed upływem terminu, np. na
+            <a href="mailto:jasza.trener@gmail.com">jasza.trener@gmail.com</a> lub listownie na adres z § 1. Możesz skorzystać
+            ze <a href="#wzor-odstapienia">wzoru załączonego do regulaminu</a>. Nie musisz używać formularza ani podawać powodu.
+            Odbiór elektronicznego oświadczenia niezwłocznie potwierdzę na trwałym nośniku, np. w PDF lub e-mailem.
+          </p>
+          <h3>Jeśli chcesz zacząć wcześniej</h3>
+          <p>
+            Zacznę przed upływem terminu tylko na Twoje wyraźne żądanie, za uprzednią zgodą i po Twoim potwierdzeniu, że
+            wiesz, kiedy tracisz prawo odstąpienia. Sama wpłata nie wystarczy. Jeśli nie zażądasz wcześniejszego startu
+            albo zabraknie wymaganego pouczenia o prawie i kosztach odstąpienia, nie poniesiesz kosztów usług za ten czas.
+          </p>
+          <p>
+            Po skutecznym żądaniu i prawidłowym pouczeniu płacisz proporcjonalnie za świadczenia wykonane do chwili
+            odstąpienia. Podstawą są uzgodnione ceny, a gdy są nadmierne, wartość rynkowa. Pełną cenę planów uwzględnię
+            tylko wtedy, gdy były wyraźnie zamówione jako odrębnie płatne świadczenie do wykonania w całości na początku
+            i faktycznie zostały w całości wykonane. Prowadzenie liczę według rzeczywistego czasu świadczenia. Gdy plany
+            są niekompletne, rozliczam wyłącznie wykazaną część uzgodnionego świadczenia, faktycznie spełnioną na Twoją
+            rzecz. Wyjaśnię, co zostało wykonane i jak ustaliłem kwotę. Samo rozpoczęcie pracy nie uzasadnia stałej
+            opłaty. Za nierozpoczęte prowadzenie nie płacisz.
+          </p>
+          <p>
+            <strong>Przykład osobnej wiadomości, jeśli chcesz zacząć wcześniej.</strong> „Wyraźnie żądam rozpoczęcia zamówionej
+            usługi przed upływem 14 dni od zawarcia umowy i wyrażam na to zgodę. Wiem, że w razie odstąpienia zapłacę
+            proporcjonalnie za spełnione świadczenia. Przyjmuję do wiadomości, że po pełnym wykonaniu usługi utracę prawo
+            odstąpienia”.
+          </p>
+          <p>
+            Prawo odstąpienia od płatnej usługi wygasa przed terminem dopiero po jej pełnym wykonaniu przy spełnieniu
+            powyższych warunków. Samo wysłanie plików nie kończy prowadzenia. Przy planie jednorazowym uwzględniam też
+            uzgodnioną turę poprawek, jeżeli pozostaje do wykonania.
+          </p>
+          <p>
+            Zwrócę otrzymane płatności niezwłocznie, najpóźniej w ciągu 14 dni od otrzymania oświadczenia, tą samą metodą,
+            chyba że wyraźnie zgodzisz się na inną, bez kosztów. Pokażę Ci obliczenie ewentualnej należności za wykonaną
+            usługę i rozliczę ją zgodnie z prawem.
+          </p>
+
+          <p class="legal__group"><strong>Przerwa i wcześniejszy koniec</strong> Zasady umowne dla prowadzenia 1:1 • Ustawowe odstąpienie opisuje § 8.</p>
+
+          <h2 id="par-9">§ 9. Jak zamrozić prowadzenie</h2>
+          <p>
+            Co do zasady możesz zamrozić prowadzenie raz w opłaconym okresie i nie częściej niż co 3 miesiące. Oba warunki
+            obowiązują łącznie. Od początku poprzedniej przerwy do początku następnej muszą minąć co najmniej 3 miesiące.
+            Kolejna wpłata ani zmiana pakietu nie skracają tego czasu.
+          </p>
+          <p>
+            Przy płatnościach miesięcznych przerwa rozpoczęta 10 stycznia oznacza, że kolejną możesz zacząć najwcześniej
+            10 kwietnia, w kolejnym opłaconym okresie. Regularne wpłaty w lutym i marcu nie odnawiają limitu. Przy
+            płatności z góry za 3 miesiące przysługuje jedna przerwa na cały pakiet. Przedłużenie nie odnawia limitu.
+          </p>
+          <p>
+            <strong>Indywidualny wyjątek.</strong> Na Twoją prośbę, po omówieniu sytuacji, mogę jako usługodawca wyrazić zgodę
+            na kolejną przerwę w tym samym opłaconym okresie lub przed upływem 3 miesięcy. Zgodę i termin potwierdzam
+            przez WhatsApp lub e-mail. Zgoda dotyczy tylko tej przerwy. Samo zgłoszenie prośby nie zawiesza współpracy.
+            Wyjątkowa przerwa zaczyna się najwcześniej w chwili potwierdzenia zgody. Od jej początku liczymy kolejne
+            3 miesiące.
+          </p>
+          <p>
+            Standardowa przerwa zaczyna się z chwilą otrzymania Twojej wiadomości przez WhatsApp lub e-mail albo
+            w późniejszym wskazanym terminie. Każda przerwa trwa maksymalnie 3 miesiące. Nie można jej zgłosić z datą
+            wsteczną. Obie zasady obowiązują również przy indywidualnej zgodzie. Jeśli nie wskażesz daty powrotu, przyjmę
+            przerwę na 3 miesiące. Potwierdzę daty i liczbę pozostałych dni.
+          </p>
+          <p>
+            Podczas przerwy wstrzymuję analizę raportów i korekty. Te dni nie zużywają pakietu. Możesz wrócić wcześniej.
+            Przed końcem przerwy przypomnę Ci o powrocie. W dniu wznowienia znów zapewniam opiekę i pozostały czas biegnie
+            dalej. Wcześniejszy powrót nie odnawia limitu.
+          </p>
+          <h3>Jeżeli chcesz zakończyć prowadzenie</h3>
+          <p>
+            Możesz wypowiedzieć umowę w każdej chwili, również w trakcie zamrożenia. Wystarczy wiadomość. Skutek
+            następuje, gdy oświadczenie do mnie dotrze, chyba że wskażesz późniejszy termin. Możesz odrzucić propozycję
+            przerwy. Nie musisz czekać na odpowiedź. Nie pobieram kary za rezygnację. Zamrożenie nie wydłuża ustawowego
+            terminu odstąpienia.
+          </p>
+          <p>
+            <strong>Pierwszy pakiet.</strong> Przy wypowiedzeniu przed otrzymaniem kompletu rozliczam, w zakresie dozwolonym
+            prawem, tylko wykonaną na Twoją rzecz i udokumentowaną część usługi przygotowania planów, proporcjonalnie do
+            jej zakresu i uzgodnionej ceny. Jeśli nie ma podstaw do naliczenia wynagrodzenia, zwracam całość. Po
+            prawidłowym wykonaniu i przekazaniu odrębnie wycenionego kompletu rozliczam jego cenę. Za nierozpoczętą opiekę
+            zwracam pełną kwotę.
+          </p>
+          <p>
+            <strong>Kontynuacja bez nowych planów.</strong> Rozliczam wyłącznie prowadzenie, według ceny za dany okres po
+            uwzględnieniu indywidualnych ustaleń. Nie przeliczam wykorzystanych dni na droższy wariant miesięczny.
+          </p>
+          <p>
+            <strong>Zwrot za opiekę = cena opieki × niewykorzystane dni ÷ wszystkie dni opłaconego okresu.</strong> Liczę
+            faktyczny czas do zakończenia, z ułamkiem dnia przy niepełnej dobie. Pomijam przerwy i okresy niewykonanej
+            opieki. Zamrożenie nie zwiększa liczby kupionych dni. Dopiero wynik zaokrąglam do grosza.
+          </p>
+          <p>
+            Wyślę rozliczenie i zwrócę należność w ciągu 14 dni od zakończenia tą samą metodą, chyba że zgodzisz się na
+            inną bez kosztów. Zachowujesz prawo do reklamacji, ustawowego odstąpienia oraz inne uprawnienia, w tym
+            wypowiedzenie z ważnych powodów.
+          </p>
+
+          <p class="legal__group"><strong>Reklamacje i formularz</strong> Kontakt w sprawie umowy • <a href="mailto:jasza.trener@gmail.com">jasza.trener@gmail.com</a></p>
+
+          <h2 id="par-10">§ 10. Reklamacje</h2>
+          <p>
+            Napisz na adres e-mail lub pocztowy z § 1. Podaj dane pozwalające odszukać umowę, opisz problem i oczekiwane
+            rozwiązanie. Możesz zgłosić sprawę również w inny prawnie dopuszczalny sposób. Odpowiem na trwałym nośniku,
+            np. e-mailem, w ciągu 14 dni od otrzymania reklamacji. Brak odpowiedzi w terminie oznacza uznanie reklamacji
+            konsumenta.
+          </p>
+          <p>
+            Odpowiadam za zgodne z umową wykonanie świadczeń. Gdy do danego elementu mają zastosowanie przepisy
+            o treściach lub usługach cyfrowych, przysługują Ci także wynikające z nich prawa, w tym do doprowadzenia do
+            zgodności, a w ustawowych przypadkach do obniżenia ceny lub odstąpienia. Zasady poprawek i przerw nie
+            ograniczają tych praw.
+          </p>
+
+          <h2 id="par-11">§ 11. Spory</h2>
+          <p>
+            Konsument może uzyskać pomoc rzecznika konsumentów lub wystąpić do właściwej Inspekcji Handlowej. Informacje
+            i wykaz podmiotów znajdziesz na
+            <a href="https://polubowne.uokik.gov.pl/" rel="noopener noreferrer" target="_blank">polubowne.uokik.gov.pl</a>.
+            Po nierozwiązanej reklamacji poinformuję o swoim stanowisku w sprawie postępowania pozasądowego. Możesz
+            również dochodzić praw przed właściwym sądem.
+          </p>
+
+          <h2 id="dane-osobowe">Dane osobowe i zmiany regulaminu</h2>
+          <p id="par-12">
+            <strong>§ 12.</strong> Zasady przetwarzania danych opisuje <a href="/polityka-prywatnosci.html" data-track="regulamin:polityka">Polityka prywatności</a>.
+            Publikacja opinii lub wizerunku wymaga osobnego, dobrowolnego zezwolenia. Odmowa nie wpływa na obsługę.
+          </p>
+          <p id="par-13">
+            <strong>§ 13.</strong> Obowiązuje wersja regulaminu z dnia zawarcia umowy. Zmiany dotyczą tylko nowych umów. Stosujemy prawo polskie
+            z zachowaniem bezwzględnie obowiązującej ochrony przysługującej konsumentowi w kraju zwykłego pobytu.
+          </p>
+
+          <h2 id="wzor-odstapienia">Wzór formularza odstąpienia od umowy</h2>
+          <p>Wypełnij i odeślij tylko wtedy, gdy chcesz odstąpić od umowy. Formularz jest dobrowolny.</p>
+          <div class="legal__form">
+            <p><strong>Adresat</strong> Łukasz Jaszczur Move Forward, ul. Karola Szamoty 1A, 07-100 Węgrów, jasza.trener@gmail.com</p>
+            <p>Informuję o odstąpieniu od umowy o świadczenie poniższej usługi.</p>
+            <p class="legal__field">Nazwa usługi i data zawarcia umowy</p>
+            <p class="legal__field">Imię i nazwisko oraz adres konsumenta</p>
+            <p class="legal__field">Data i podpis konsumenta (podpis tylko na papierze)</p>
+          </div>
+
+          <div class="button-row">
+            <a class="button button--ghost" href="/assets/JASZA_regulamin_klienta_v9.pdf" download data-track="regulamin:pdf-dol">Pobierz regulamin (PDF)</a>
+            <a class="button button--primary" href="/kontakt/" data-track="regulamin:kontakt">Przejdź do kontaktu</a>
+          </div>
         </div>
       </section>
     </main>
+
 
     <footer class="site-footer">
       <div class="container site-footer__grid">
         <div>
           <p class="site-footer__brand">Łukasz Jaszczur / jaszatrener.pl</p>
           <p class="site-footer__copy">
-            Strona informacyjna dotycząca współpracy online 1:1.
+            Trener personalny online • prowadzenie 1:1.
           </p>
         </div>
 
-        <div class="site-footer__links">
-          <a href="./index.html#kontakt">Kontakt</a>
-          <a href="./polityka-prywatnosci.html">Polityka prywatności</a>
-          <a href="./regulamin.html">Regulamin</a>
-        </div>
+        <nav class="site-footer__links site-footer__links--pages" aria-label="Strony serwisu">
+          <a href="/" data-track="footer:start">Start</a>
+          <a href="/oferta/" data-track="footer:oferta">Oferta</a>
+          <a href="/metamorfozy/" data-track="footer:metamorfozy">Metamorfozy</a>
+          <a href="/jak-to-dziala/" data-track="footer:jak-to-dziala">Jak to działa</a>
+          <a href="/opinie/" data-track="footer:opinie">Opinie</a>
+          <a href="/o-mnie/" data-track="footer:o-mnie">O mnie</a>
+          <a href="/faq/" data-track="footer:faq">FAQ</a>
+          <a href="/kontakt/" data-track="footer:kontakt">Kontakt</a>
+        </nav>
 
-        <p class="site-footer__meta">Łukasz Jaszczur. Wszelkie prawa zastrzeżone.</p>
+        <nav class="site-footer__links" aria-label="Media społecznościowe i dokumenty">
+          <a href="https://www.instagram.com/jasza.trener/" target="_blank" rel="noopener" data-track="footer:instagram">Instagram</a>
+          <a href="https://www.facebook.com/jasza.trener" target="_blank" rel="noopener" data-track="footer:facebook">Facebook</a>
+          <a href="/regulamin.html" data-track="footer:regulamin">Regulamin i formularz odstąpienia</a>
+          <a href="/polityka-prywatnosci.html" data-track="footer:polityka">Polityka prywatności</a>
+          <a href="/kontakt/" data-track="footer:kontakt-dokumenty">Kontakt</a>
+        </nav>
+
+        <p class="site-footer__meta site-footer__company">Łukasz Jaszczur Move Forward • ul. Karola Szamoty 1A, 07-100 Węgrów • NIP 8241825746 • CEIDG • <a href="mailto:jasza.trener@gmail.com" data-track="footer:email">jasza.trener@gmail.com</a></p>
+        <p class="site-footer__meta">
+          © <span id="currentYear"></span> Łukasz Jaszczur. Wszelkie prawa
+          zastrzeżone.
+        </p>
       </div>
     </footer>
+
+    <div class="mobile-cta">
+      <a class="button button--primary button--full" href="/kontakt/" data-track="mobile:cta"
+        >Zacznij współpracę</a
+      >
+    </div>
+
+    <script src="/assets/kontakt.js" defer></script>
+    <script src="/script.js"></script>
+      <script src="/assets/pop-e.js" defer></script>
   </body>
 </html>
