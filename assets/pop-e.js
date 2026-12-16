@@ -8,6 +8,8 @@
 // Treść i zachowanie 1:1 jak w script.js obecnej strony; style: pop-e.css.
 (() => {
   const body = document.body;
+  const FORM_URL =
+    "https://docs.google.com/forms/d/e/1FAIpQLSdCUgYAZgoqLRIZIwnlb-H5y677I4j41W-VKaQDTQQ11y066w/viewform";
   const INQUIRY_MAILTO =
     "mailto:jasza.trener@gmail.com?subject=Zapytanie%20o%20wsp%C3%B3%C5%82prac%C4%99&amp;body=Cze%C5%9B%C4%87%20%C5%81ukasz%2C%0D%0A%0D%0Achc%C4%99%20zapyta%C4%87%20o%20wsp%C3%B3%C5%82prac%C4%99.%0D%0A%0D%0AImi%C4%99%3A%0D%0APreferowany%20kana%C5%82%20kontaktu%20(e-mail%20albo%20WhatsApp)%3A%0D%0ANumer%20do%20WhatsAppa%20(tylko%20je%C5%9Bli%20wybierasz%20WhatsApp)%3A%0D%0AUs%C5%82uga%2C%20kt%C3%B3ra%20mnie%20interesuje%20(pierwszy%20miesi%C4%85c%201%3A1%20%2F%20pierwsze%203%20miesi%C4%85ce%201%3A1%20%2F%20plan%20treningowy%2012%E2%80%9316%20tygodni%20%2F%20komplet%20plan%C3%B3w%20%2F%20sama%20dieta%20%2F%20jeszcze%20nie%20wiem)%3A%0D%0AProsz%C4%99%20o%20telefon%20i%20bezp%C5%82atn%C4%85%20rozmow%C4%99%20(opcjonalnie%3A%20tak%20%2F%20nie)%3A%0D%0A";
   const path = location.pathname.replace(/index\.html$/, "");
@@ -51,6 +53,7 @@
           <p>Dobra opcja, jeśli chcesz od razu opisać swój cel.</p>
         </a>
       </div>
+      <a class="contact-chooser__form-link" href="${FORM_URL}" target="_blank" rel="noopener noreferrer" data-track="kontakt-okno:ankieta">Wolisz opisać swoją sytuację? Wypełnij ankietę startową &rarr;</a>
       <p class="contact-chooser__note">W wiadomości napisz, jaki masz cel i kiedy możemy porozmawiać. Wspólnie ustalimy termin bezpłatnej konsultacji telefonicznej.</p>
       <p class="contact-chooser__note pb-privacy-note">Łukasz Jaszczur Move Forward użyje podanych danych, żeby odpowiedzieć na Twoje zapytanie i na Twoją prośbę przygotować ofertę. Szczegóły i Twoje prawa znajdziesz w <a href="${privacyHref}" data-track="kontakt-okno:polityka">Polityce prywatności</a>.</p>
     </div>`;
