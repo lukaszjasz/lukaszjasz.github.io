@@ -64,7 +64,7 @@ const revealObserver = !("IntersectionObserver" in window) || reduceMotion ? nul
       }
     });
   },
-  { threshold: 0.16, rootMargin: "0px 0px -40px 0px" }
+  { threshold: 0, rootMargin: "0px 0px -6% 0px" }
 );
 
 if (revealObserver) {
